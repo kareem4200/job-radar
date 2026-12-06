@@ -89,6 +89,7 @@ def test_location_exclude_matches_title_not_just_location_field():
           "location_exclude": [", us"]}
     job = make_job("Software Engineer II (Canton, MA, US, 02021)",
                    description="robot")
+    job.location = ""  # Match SuccessFactors' actual missing-location contract.
     score, matched = score_job(job, kw)
     assert score == HARD_REJECT
     assert matched == ["@, us"]

@@ -1,0 +1,27 @@
+[Unit]
+Description=Germany robotics industry and research job tracker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+# Create this unprivileged user and install the project at this path first.
+User=job-radar
+Group=job-radar
+WorkingDirectory=/opt/job-radar
+EnvironmentFile=/etc/job-radar.env
+Environment=PYTHONUNBUFFERED=1
+Environment=JOB_RADAR_DB_PATH=/var/lib/job-radar/seen_jobs.sqlite3
+StateDirectory=job-radar
+ExecStart=/opt/job-radar/.venv/bin/python -m job_radar.main --watch --interval 120
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=45
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/job-radar
+
+[Install]
+WantedBy=multi-user.target

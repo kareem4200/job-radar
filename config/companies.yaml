@@ -1,29 +1,15 @@
-# Target companies to monitor.
-#
-# Fields:
-#   name       - display name used in alerts
-#   ats        - greenhouse | personio | lever | ashby | teamtailor
-#                | smartrecruiters | successfactors | workday
-#                | unsupported | unverified
-#   identifier - the ATS-specific id, or TODO
-#   region     - optional: personio -> de|com, lever -> eu, greenhouse -> eu
-#   enabled    - true/false
-#
-# identifier meaning per ats:
-#   greenhouse -> board token in boards.greenhouse.io/<token>
-#                 (region: eu if the board is on *.eu.greenhouse.io)
-#   personio   -> subdomain before .jobs.personio.de (region: de or com)
-#   lever      -> slug in jobs.lever.co/<slug>
-#   ashby      -> board name in jobs.ashbyhq.com/<name>
-#   teamtailor -> FULL careers-site base URL, e.g. https://careers.acme.com
-#                 (Teamtailor tenants use custom domains, so a slug won't do)
-#   smartrecruiters -> company id in careers.smartrecruiters.com/<id>
-#                 (case-sensitive, e.g. BoschGroup, Continental)
-#   successfactors  -> the ?company= value on their apply URL
-#                 (e.g. dlrdeutsch); region = the full career host, e.g.
-#                 career5.successfactors.eu
-#   workday    -> "tenant/wd/site" from the careers URL, e.g.
-#                 trumpf/wd3/TRUMPF_Graduates_and_Professionals
+# Germany robotics industry and research source catalog.
+# Original company/application research notes below are intentionally retained.
+# Fields: name, ats, identifier, region, enabled; optional stable source_id,
+# legacy_names, poll_interval_seconds, category, careers_url, status, verified_at,
+# default_country and adapter-specific options. Never infer country from an HQ.
+# Greenhouse ignores region; Personio uses de/com; Lever uses eu when applicable.
+# SuccessFactors prefers the verified career-site URL; Workday uses tenant/wd/site.
+# HTML sources require an explicit extraction contract, including empty markers.
+# Manual application routes stay disabled unless monitoring is independently
+# verified; monitoring never submits an application. See docs/source-audit.md.
+# Historic comments describe earlier observations; status/verified_at and the
+# checked adapter report in docs/verified-sources.json describe this update.
 #
 # SECTIONS, ordered by what you actually DO with each:
 #   1. MONITORED       - verified + polled automatically. Nothing to do.
@@ -54,6 +40,7 @@ companies:
     identifier: wandelbots
     region: de
     enabled: true
+    poll_interval_seconds: 120
     # Dresden - robot-agnostic OS, ROS-adjacent.
 
   - name: "Filics"
@@ -61,6 +48,7 @@ companies:
     identifier: filics
     region: de
     enabled: true
+    poll_interval_seconds: 120
     # Munich - autonomous mobile robots, intralogistics.
 
   - name: "Magazino"
@@ -68,6 +56,7 @@ companies:
     identifier: magazino
     region: de
     enabled: true
+    poll_interval_seconds: 120
     # Munich - warehouse robots, strong perception focus.
 
   - name: "Unchained Robotics"
@@ -75,6 +64,7 @@ companies:
     identifier: unchained-robotics-gmbh
     region: de
     enabled: true
+    poll_interval_seconds: 120
     # Paderborn - robotics marketplace/integrator.
 
   - name: "fruitcore robotics"
@@ -82,6 +72,7 @@ companies:
     identifier: fruitcore-robotics-gmbh
     region: de
     enabled: true
+    poll_interval_seconds: 120
     # Konstanz - HORST robot arms + Physical AI platform.
 
   - name: "cellumation"
@@ -89,12 +80,17 @@ companies:
     identifier: cellumation
     region: de
     enabled: true
+    poll_interval_seconds: 120
     # Bremen - celluveyor modular material flow.
 
   - name: "NODE Robotics"
     ats: personio
     identifier: node-robotics-gmbh
-    enabled: false
+    region: com
+    enabled: true
+    status: verified
+    verified_at: "2026-12-06"
+    poll_interval_seconds: 120
     # AMR software for intralogistics.
     # NOTE: region unconfirmed. If this 404s, try region: com.
 
@@ -103,6 +99,7 @@ companies:
     identifier: gestalt-robotics
     region: com
     enabled: true
+    poll_interval_seconds: 120
     # Berlin - industrial automation + AI, SLAM/CV work.
     # Board EMPTY when checked (Sept 2026) - expect silence, not alerts.
     # Insolvency 2023/24, acquired by INDUS Holding AG Mar 2024. Hiring may
@@ -113,6 +110,7 @@ companies:
     identifier: synapticon
     region: com
     enabled: true
+    poll_interval_seconds: 120
     # Schoenaich nr Stuttgart, ~85 people - servo drives/motion control.
     # Safety architecture for humanoid robots. Strong fit for your profile.
 
@@ -121,6 +119,8 @@ companies:
     identifier: german-bionic
     region: de
     enabled: false
+    status: source_broken
+    verified_at: "2026-12-06"
     # Augsburg - connected industrial exoskeletons / wearable robotics.
     # Board EMPTY when checked - empty <workzag-jobs/> confirms the id is
     # right, they just aren't hiring right now.
@@ -129,6 +129,8 @@ companies:
     ats: personio
     identifier: robotise-jobs.personio.de
     enabled: false
+    status: source_broken
+    verified_at: "2026-12-06"
     # DISABLED: robotise.jobs.personio.de 404s and robotise-jobs.personio.de
     # returns 401 Unauthorized - that board is private. No public feed
     # exists. Apply speculatively by email instead: careers@robotise.eu
@@ -143,6 +145,8 @@ companies:
     identifier: daedalus
     region: de
     enabled: false
+    status: source_broken
+    verified_at: "2026-12-06"
     # Munich - AI-driven precision manufacturing (CNC), software-defined
     # factories. $40M from Khosla, Addition, NGP, Y Combinator. Team ex-
     # OpenAI,
@@ -155,6 +159,7 @@ companies:
     identifier: sewts
     region: de
     enabled: true
+    poll_interval_seconds: 120
     # Garching/Munich - TUM spinoff, AI robots for textile handling.
     # Deformable-object manipulation is a genuinely hard robot-learning
     # problem - good fit for your interests.
@@ -164,6 +169,7 @@ companies:
     identifier: hive-robotics
     region: com
     enabled: true
+    poll_interval_seconds: 120
     # Munich - pre-seed. Note region is .com, not .de.
 
   - name: "Franka Robotics"
@@ -171,6 +177,7 @@ companies:
     identifier: franka-robotics
     region: de
     enabled: true
+    poll_interval_seconds: 120
     # Munich - Panda/FR3 arm maker (ex-Franka Emika, restructured 2024).
     # Their arms are a de-facto standard in academic robot-learning labs.
 
@@ -179,6 +186,7 @@ companies:
     identifier: blickfeld
     region: de
     enabled: true
+    poll_interval_seconds: 120
     # Munich - DLR spinoff, compact LiDAR for autonomous driving/robotics.
     # Their site shows a CUSTOM form, but it's fed by Personio: the
     # ?job-id=NNNNNNN param on blickfeld.com/de/kontakt/bewerbung/ is a
@@ -191,6 +199,7 @@ companies:
     ats: ashby
     identifier: sereact
     enabled: true
+    poll_interval_seconds: 120
     # Stuttgart - VLAM foundation model for bin-picking. Hires ROS2
     # roboticists.
     # One of the best matches on this list for robot-learning interest.
@@ -199,12 +208,14 @@ companies:
     ats: ashby
     identifier: robco
     enabled: true
+    poll_interval_seconds: 120
     # Munich - modular industrial robots for SMEs.
 
   - name: "NEURA Robotics"
     ats: ashby
     identifier: neura-robotics-gmbh
     enabled: true
+    poll_interval_seconds: 120
     # Metzingen - cognitive/humanoid robots (MAiRA, 4NE-1).
     # Careers page is white-labeled at jobs.neura-robotics.com; real ATS is
     # Ashby.
@@ -213,6 +224,7 @@ companies:
     ats: ashby
     identifier: navflex
     enabled: true
+    poll_interval_seconds: 120
     # Autonomous forklift AMRs for warehouses/docks.
     # Was hiring functional-safety + test engineers.
 
@@ -220,6 +232,7 @@ companies:
     ats: lever
     identifier: apex-ai
     enabled: true
+    poll_interval_seconds: 120
     # Stuttgart/Munich/Berlin - safety-certified ROS2 middleware (Apex.Grace).
     # If ROS2 specifically is your thing, the single best target here.
     # NOTE: slug + region unconfirmed. If this 404s, try region: eu.
@@ -228,6 +241,7 @@ companies:
     ats: greenhouse
     identifier: helsing
     enabled: true
+    poll_interval_seconds: 120
     # Munich, ~900 people - defence AI, strike drones, underwater
     # surveillance.
     # EU Greenhouse board (boards.eu.greenhouse.io/helsing).
@@ -237,6 +251,7 @@ companies:
     ats: greenhouse
     identifier: arxroboticsgmbh
     enabled: true
+    poll_interval_seconds: 120
     # Munich - autonomous UGVs for defence/first responders. Bundeswehr-Uni
     # spinoff. EU Greenhouse (job-boards.eu.greenhouse.io/arxroboticsgmbh).
     # Defence/dual-use - same caveat as Helsing.
@@ -245,6 +260,7 @@ companies:
     ats: greenhouse
     identifier: agilerobotsse
     enabled: true
+    poll_interval_seconds: 120
     # Munich/Gilching - DLR spinoff, robot arms/systems, 2300+ employees.
     # EU Greenhouse (job-boards.eu.greenhouse.io/agilerobotsse).
     # Identifier is the legal name 'Agile Robots SE' run together, no hyphens.
@@ -253,6 +269,7 @@ companies:
     ats: teamtailor
     identifier: https://careers.korial.com
     enabled: true
+    poll_interval_seconds: 120
     # Darmstadt, ~100 people - TU Darmstadt spinoff. Autonomous inspection
     # robots + AI platform orchestrating mixed robot/drone fleets.
     # RENAMED: formerly Energy Robotics. Legal entity is still
@@ -261,11 +278,14 @@ companies:
     # >>> Was hiring Robot Software Engineer + Computer Vision & AI Engineer
     # (Darmstadt, remote within CET +/-2h). Strong fit - apply directly.
 
-  - name: "Bosch Rexroth (Bosch Group)"
+  - name: "Bosch Group"
     ats: smartrecruiters
     identifier: BoschGroup
     region: de
     enabled: true
+    poll_interval_seconds: 300
+    source_id: "smartrecruiters:BoschGroup"
+    legacy_names: ["Bosch Rexroth (Bosch Group)"]
     # region: de filters server-side. Without it Bosch returns 2,000+ jobs
     # worldwide AND hits our page cap, so the slice we saw was arbitrary.
     # Lohr am Main - drives/controls/automation. Bosch runs SmartRecruiters
@@ -278,6 +298,7 @@ companies:
     identifier: Continental
     region: de
     enabled: true
+    poll_interval_seconds: 300
     # region: de - see the note on Bosch above.
     # Hannover, ~200,000 people - automotive tech incl. autonomous mobility.
     # Confirmed: apply links go to jobs.smartrecruiters.com/.../company/Continental
@@ -287,6 +308,8 @@ companies:
     ats: successfactors
     identifier: https://jobs.dlr.de
     enabled: true
+    poll_interval_seconds: 300
+    category: research
     # German Aerospace Center - research institute, not a company.
     # THE most relevant large employer here for an MSc robotics profile:
     # the Institute of Robotics and Mechatronics is the parent of Roboception,
@@ -298,15 +321,20 @@ companies:
     ats: successfactors
     identifier: https://jobs.sick.com
     enabled: true
+    poll_interval_seconds: 300
     # Waldkirch, ~12,000 people - sensors/LiDAR, heavily used in robotics and
     # autonomous vehicles.
     # NOTE: the trailing capital P in the company id looks odd but is what
     # their apply URL shows. If this returns nothing, try "sickag".
 
-  - name: "Fraunhofer IPA"
+  - name: "Fraunhofer (all institutes)"
     ats: successfactors
     identifier: https://jobs.fraunhofer.de
     enabled: true
+    poll_interval_seconds: 300
+    source_id: "successfactors:https://jobs.fraunhofer.de"
+    legacy_names: ["Fraunhofer IPA"]
+    category: research
     # Stuttgart - applied robotics/automation research institute.
     # NOTE: this company id covers ALL Fraunhofer institutes (jobs.fraunhofer.de
     # is one shared portal), not just IPA - so expect roles from ~75 institutes
@@ -316,6 +344,7 @@ companies:
     ats: workday
     identifier: trumpf/wd3/TRUMPF_Graduates_and_Professionals
     enabled: true
+    poll_interval_seconds: 900
     # Ditzingen - machine tools, laser tech, automation.
     # UNDOCUMENTED Workday endpoint - see the warning in workday.py. If this
     # breaks, that's expected maintenance, not a bug.
@@ -324,6 +353,7 @@ companies:
     ats: workday
     identifier: ag/wd3/Airbus
     enabled: true
+    poll_interval_seconds: 900
     # Aerospace/defence, growing autonomy + robotics R&D.
     # Tenant is "ag", NOT "airbus" - read off ag.wd3.myworkdayjobs.com/Airbus.
     # UNDOCUMENTED Workday endpoint - same caveat as TRUMPF.
@@ -332,6 +362,7 @@ companies:
     ats: successfactors
     identifier: https://jobs.kuka.com
     enabled: true
+    poll_interval_seconds: 300
     # Augsburg - THE German industrial robotics company. Highest-priority
     # large employer on this list for a robotics profile.
     # NOTE THE HOST: career55.sapsf.eu, not successfactors.eu. SAP serves
@@ -342,6 +373,7 @@ companies:
     ats: successfactors
     identifier: https://jobs.festo.com
     enabled: true
+    poll_interval_seconds: 300
     # Esslingen - pneumatic/electric automation, Bionic Learning Network.
     # Identifier is "festoagcokP" (Festo AG & Co. KG + production suffix).
     # If it returns nothing, try "festoagcok".
@@ -350,6 +382,7 @@ companies:
     ats: successfactors
     identifier: https://jobs.schaeffler.com
     enabled: true
+    poll_interval_seconds: 300
     # >>> READ THIS - the tenant id is NOT "schaeffler".
     # The Apply link resolves to company=VitescoProd. Vitesco Technologies
     # (spun out of Continental) merged into Schaeffler in Oct 2024, and this
@@ -689,6 +722,8 @@ companies:
     ats: unverified
     identifier: TODO
     enabled: false
+    status: public_access_blocked
+    verified_at: "2026-12-06"
     # https://www.micropsi-industries.com
     # Berlin - MIRAI: ML robot control that learns from human demonstration.
     # NOTE: reincorporated as a US company (SF HQ) in 2024; Berlin is now the
@@ -745,3 +780,431 @@ companies:
     # CZECH (Prague, RoboTwin s.r.o.) - not German. No-code robot teaching
     # by demonstration; sells into DACH, hence the /de/ careers page.
     # Searched for an ATS: nothing - likely a fully custom in-house form.
+
+  # ============================================================
+  # VERIFIED EXPANSION: regional robotics and research sources
+  # Public domains/contracts were tested; see docs/verified-sources.json.
+  # ============================================================
+
+  - name: Intrinsic
+    ats: greenhouse
+    identifier: intrinsicrobotics
+    enabled: true
+    careers_url: https://boards-api.greenhouse.io/v1/boards/intrinsicrobotics/jobs?content=true
+    status: verified
+    verified_at: '2026-12-06'
+    poll_interval_seconds: 120
+    # Verified location scope: Munich; global board
+
+  - name: arculus
+    ats: personio
+    identifier: arculus
+    enabled: true
+    careers_url: https://arculus.jobs.personio.com/xml?language=en
+    status: verified
+    verified_at: '2026-12-06'
+    region: com
+    poll_interval_seconds: 120
+    # Verified location scope: Munich
+
+  - name: idealworks
+    ats: personio
+    identifier: idealworks
+    enabled: true
+    careers_url: https://idealworks.jobs.personio.com/xml?language=en
+    status: verified
+    verified_at: '2026-12-06'
+    region: com
+    poll_interval_seconds: 120
+    # Verified location scope: Munich
+
+  - name: goodBytz
+    ats: personio
+    identifier: goodbytz
+    enabled: true
+    careers_url: https://goodbytz.jobs.personio.de/xml?language=en
+    status: verified
+    verified_at: '2026-12-06'
+    region: de
+    poll_interval_seconds: 120
+    # Verified location scope: Hamburg
+
+  - name: Ubica Robotics
+    ats: personio
+    identifier: ubica-robotics
+    enabled: true
+    careers_url: https://ubica-robotics.jobs.personio.com/xml?language=en
+    status: verified
+    verified_at: '2026-12-06'
+    region: com
+    poll_interval_seconds: 120
+    # Verified location scope: Bremen
+
+  - name: Circus
+    ats: personio
+    identifier: circus
+    enabled: true
+    careers_url: https://circus.jobs.personio.com/xml?language=en
+    status: verified
+    verified_at: '2026-12-06'
+    region: com
+    poll_interval_seconds: 120
+    # Verified location scope: Munich, Hamburg; global board
+
+  - name: SYNAOS
+    ats: personio
+    identifier: synaos-gmbh
+    enabled: true
+    careers_url: https://synaos-gmbh.jobs.personio.com/xml?language=en
+    status: verified
+    verified_at: '2026-12-06'
+    region: com
+    poll_interval_seconds: 120
+    # Verified location scope: Hannover; Germany remote
+
+  - name: Auterion
+    ats: greenhouse
+    identifier: auterion
+    enabled: true
+    careers_url: https://boards-api.greenhouse.io/v1/boards/auterion/jobs?content=true
+    status: verified
+    verified_at: '2026-12-06'
+    poll_interval_seconds: 120
+    # Verified location scope: Munich; global board
+
+  - name: Quantum Systems
+    ats: recruitee
+    identifier: https://career.quantum-systems.com
+    enabled: true
+    careers_url: https://career.quantum-systems.com/api/offers/
+    status: verified
+    verified_at: '2026-12-06'
+    poll_interval_seconds: 120
+    # Verified location scope: Gilching, Wessling; global board
+
+  - name: Gessmann
+    ats: peonity
+    identifier: https://gessmann.peonity.io
+    enabled: true
+    careers_url: https://www.gessmann.com/de/karriere-bei-gessmann-jobs-ausbildung-studium/offene-stellen/
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      board: gessmann
+    poll_interval_seconds: 120
+    # Verified location scope: Leingarten, Baden-Württemberg
+
+  - name: Aeon Robotics
+    ats: html
+    identifier: https://www.aeonrobotics.com/careers.html
+    enabled: true
+    careers_url: https://www.aeonrobotics.com/careers.html
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      job_link_pattern: ^https://www\.aeonrobotics\.com/jobs/[a-z_]+\.html$
+      listing_marker: CAREERS
+      country: DE
+      location: Braunschweig
+      detail_title_class: h2
+    default_country: DE
+    poll_interval_seconds: 300
+    # Verified listing and all current detail pages on 2026-12-06.
+
+  - name: SAFELOG
+    ats: html
+    identifier: https://www.safelog.de/unternehmen/
+    enabled: true
+    careers_url: https://www.safelog.de/unternehmen/
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      job_link_pattern: ^https://www\.safelog\.de/jobs-[^/]+/$
+      listing_marker: Unter anderem haben wir derzeit folgende Stellen
+      country: DE
+      location: Markt Schwaben
+      detail_title_container_class: teaser
+      detail_title_tag: h1
+    default_country: DE
+    poll_interval_seconds: 300
+    # Verified listing and all current detail pages on 2026-12-06.
+
+  - name: Nature Robots
+    ats: html
+    identifier: https://naturerobots.com/en/jobs/
+    enabled: true
+    careers_url: https://naturerobots.com/en/jobs/
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      job_link_pattern: ^https://naturerobots\.com/jobs/(?!data_protection)[^/?]+\.pdf$
+      listing_marker: Job Offers
+      empty_marker: There are currently no open positions|We are not hiring
+      country: DE
+      location: Osnabrück
+    default_country: DE
+    poll_interval_seconds: 300
+    # Verified location scope: Osnabrück
+    # Future advertisements have historically been PDFs; parser must support PDF links or explicitly fail rather than pretend empty.
+
+  - name: Neobotix
+    ats: html
+    identifier: https://www.neobotix-robots.com/de/jobs/index.html
+    enabled: true
+    careers_url: https://www.neobotix-robots.com/de/jobs/index.html
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      job_link_pattern: ^https://www\.neobotix-robots\.com/(?:de/jobs/(?!index\.html)[^/?]+\.html|fileadmin/[^?#]+/(?:Ausschreibung|Stellen)[^?#]+\.pdf)$
+      listing_marker: Absolventen
+      empty_marker: Keine Nachrichten verfügbar
+      country: DE
+      location: Heilbronn
+    default_country: DE
+    poll_interval_seconds: 300
+    # Verified location scope: Heilbronn
+    # Currently explicitly empty; historically PDF advertisements.
+
+  - name: University of Bonn Humanoid Robots Lab
+    ats: html
+    identifier: https://www.hrl.uni-bonn.de/jobs/application
+    enabled: true
+    careers_url: https://www.hrl.uni-bonn.de/jobs/application
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      mode: standing
+      title: PhD positions in robotics and mobile manipulation
+      active_pattern: PhD|doctoral
+      country: DE
+      location: Bonn
+      funding: Standing recruitment call; confirm funding, contract and vacancy availability
+        with the lab
+    default_country: DE
+    category: research
+    poll_interval_seconds: 300
+    # Verified location scope: Bonn
+    # One advertisement describes two funded posts; no individual job URLs. Grouped standing call, not two asserted unique vacancy IDs.
+
+  - name: University of Freiburg Robot Learning Lab
+    ats: html
+    identifier: https://rl.informatik.uni-freiburg.de/open-positions
+    enabled: true
+    careers_url: https://rl.informatik.uni-freiburg.de/open-positions
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      mode: standing
+      title: PhD positions in robot learning and embodied AI
+      active_pattern: We are seeking highly motivated PhD
+      country: DE
+      location: Freiburg
+      funding: Standing recruitment call; confirm funding, contract and vacancy availability
+        with the lab
+    default_country: DE
+    category: research
+    poll_interval_seconds: 300
+    # Verified location scope: Freiburg
+
+  - name: University of Bonn Autonomous Intelligent Systems
+    ats: html
+    identifier: https://www.ais.uni-bonn.de/jobs.html
+    enabled: true
+    careers_url: https://www.ais.uni-bonn.de/jobs.html
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      mode: standing
+      title: PhD positions in robotics and autonomous intelligent systems
+      active_pattern: fully funded PhD
+      country: DE
+      location: Bonn
+      funding: Standing recruitment call; confirm funding, contract and vacancy availability
+        with the lab
+    default_country: DE
+    category: research
+    poll_interval_seconds: 300
+    # Verified location scope: Bonn
+    # Standing call; embedded 2018 PDF and old salary estimates must not be presented as current vacancies/pay.
+
+  - name: TU Darmstadt Intelligent Autonomous Systems
+    ats: html
+    identifier: https://www.ias.informatik.tu-darmstadt.de/index.php/Main/OpenPositions
+    enabled: true
+    careers_url: https://www.ias.informatik.tu-darmstadt.de/index.php/Main/OpenPositions
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      mode: standing
+      title: PhD positions in robot learning and robotics
+      active_pattern: openings for top PhD|PH\.D\. STUDENTS
+      country: DE
+      location: Darmstadt
+      funding: Standing recruitment call; confirm funding, contract and vacancy availability
+        with the lab
+    default_country: DE
+    category: research
+    poll_interval_seconds: 300
+    # Verified location scope: Darmstadt
+    # Standing call; employment funding and project to verify individually.
+
+  - name: R3 Robotics
+    ats: html
+    identifier: https://r3robotics.jobs.personio.com/
+    enabled: true
+    careers_url: https://r3robotics.jobs.personio.com/
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      job_link_pattern: ^https://r3robotics\.jobs\.personio\.com/job/\d+(?:\?.*)?$
+      listing_marker: Open positions|Offene Stellen
+    poll_interval_seconds: 300
+    # Verified location scope: Karlsruhe; Luxembourg
+    # Official current r3robotics.ai/careers links this new board. XML404; HTML listings200. Generic adapter detail/country parsing must be validated before enabling.
+
+  - name: Olive Robotics
+    ats: unsupported
+    identifier: https://olive-robotics.com/company/career/
+    enabled: false
+    careers_url: https://olive-robotics.com/company/career/
+    status: manual_watchlist
+    verified_at: '2026-12-06'
+    # Verified location scope: Ottobrunn
+    # TLS certificate expired; do not disable certificate validation to include source.
+
+  - name: Plim Robotics (formerly Devanthro)
+    ats: unsupported
+    identifier: https://www.plim.com/careers
+    enabled: false
+    careers_url: https://www.plim.com/careers
+    status: manual_watchlist
+    verified_at: '2026-12-06'
+    # Verified location scope: Munich
+    # Verified robotics employer/open-application page, no named open vacancies or job links; manual/watchlist.
+
+  - name: Angsa Robotics
+    ats: unsupported
+    identifier: https://angsa-robotics.com/en/career/
+    enabled: false
+    careers_url: https://angsa-robotics.com/en/career/
+    status: manual_watchlist
+    verified_at: '2026-12-06'
+    # Verified location scope: Munich
+    # Contradictory explicit no-open-positions and template job cards; do not enable unverified jobs.
+
+  - name: HD Vision Systems
+    ats: unsupported
+    identifier: https://www.hdvisionsystems.com/en/company/careers/
+    enabled: false
+    careers_url: https://www.hdvisionsystems.com/en/company/careers/
+    status: manual_watchlist
+    verified_at: '2026-12-06'
+    # Verified location scope: Heidelberg
+    # Official careers currently open-application/contact only; manual/watchlist.
+
+  - name: United Robotics Group
+    ats: unsupported
+    identifier: https://jobs.unitedrobotics.group/en
+    enabled: false
+    careers_url: https://jobs.unitedrobotics.group/en
+    status: manual_watchlist
+    verified_at: '2026-12-06'
+    # Verified location scope: Bochum/Bremen
+    # Official HRworks board explicitly no vacancies but privacy warning; no reliable parser integration verified.
+
+  - name: MetraLabs
+    ats: unsupported
+    identifier: https://www.metralabs.com/
+    enabled: false
+    careers_url: https://www.metralabs.com/
+    status: manual_watchlist
+    verified_at: '2026-12-06'
+    # Verified location scope: Ilmenau
+    # Official active autonomous robot manufacturer; no careers route found; guessed /karriere/404. Watchlist.
+
+  - name: Carrybots
+    ats: html
+    identifier: https://www.carrybots.de/de/unternehmen
+    enabled: true
+    careers_url: https://www.carrybots.de/de/unternehmen
+    status: verified
+    verified_at: '2026-12-06'
+    options:
+      job_link_pattern: ^https://www\.carrybots\.de/file_download/\d+/[^/?#]+\.pdf$
+      listing_marker: Stellenangebot
+      country: DE
+      location: Karlsruhe
+    default_country: DE
+    # Verified listing and all current detail pages on 2026-12-06.
+
+  - name: ArtiMinds Robotics
+    ats: unsupported
+    identifier: https://www.artiminds.com/company/career/
+    enabled: false
+    careers_url: https://www.artiminds.com/company/career/
+    status: manual_watchlist
+    verified_at: '2026-12-06'
+    # Verified location scope: Karlsruhe
+    # Official careers503; JOIN public company board no openings; watchlist.
+
+  - name: NAiSE
+    ats: unsupported
+    identifier: https://naise.eu/company/
+    enabled: false
+    careers_url: https://naise.eu/company/
+    status: manual_watchlist
+    verified_at: '2026-12-06'
+    # Verified location scope: Stuttgart
+    # Official current inline job cards; no independent detail links found; manual/watchlist pending card parser.
+
+  - name: 3D.aero
+    ats: unsupported
+    identifier: https://3d-aero.com/karriere/
+    enabled: false
+    careers_url: https://3d-aero.com/karriere/
+    status: manual_watchlist
+    verified_at: '2026-12-06'
+    # Verified location scope: Hamburg
+    # Careers200 but jobs behind external-service consent/embedded widget. No verified listing feed.
+
+  - name: academics nationwide
+    ats: academic
+    identifier: https://www.academics.de/stellenanzeigen
+    enabled: true
+    category: research
+    status: verified
+    verified_at: '2026-12-06'
+    poll_interval_seconds: 900
+    options:
+      provider: academics
+
+  - name: DAAD PhDGermany nationwide
+    ats: academic
+    identifier: https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/?phd-limit=100
+    enabled: true
+    category: research
+    status: verified
+    verified_at: '2026-12-06'
+    poll_interval_seconds: 900
+    options:
+      provider: daad
+
+  - name: EURAXESS nationwide (blocked; use native alerts)
+    ats: unsupported
+    identifier: https://euraxess.ec.europa.eu/jobs/search
+    enabled: false
+    category: research
+    status: public_access_blocked
+    verified_at: '2026-12-06'
+    careers_url: https://euraxess.ec.europa.eu/jobs/search
+    # Public filtered requests returned HTTP 403. Native alert setup is manual.
+
+  - name: Academic Positions Germany (blocked; use native alerts)
+    ats: unsupported
+    identifier: https://academicpositions.com/jobs/country/germany
+    enabled: false
+    category: research
+    status: public_access_blocked
+    verified_at: '2026-12-06'
+    careers_url: https://academicpositions.com/jobs/country/germany
+    # Public filtered requests returned HTTP 403. Native alert setup is manual.

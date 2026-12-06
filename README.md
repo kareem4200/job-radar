@@ -1,168 +1,246 @@
 # job-radar
 
-Personal job-posting radar for robotics roles in Germany.
+A Germany-only tracker for robotics industry jobs, research jobs and doctoral
+opportunities. It polls employers' public feeds and verified career pages,
+evaluates the actual role, and sends qualifying new opportunities to Telegram.
 
-Polls 33 companies' applicant-tracking systems directly, using their public
-feeds, and pushes a Telegram message when a new role matches — instead of
-waiting on LinkedIn's daily digest.
+See [requirements and architecture](docs/architecture.md) and the
+[source audit](docs/source-audit.md) for the investigated failures, verified
+domains, regional coverage, manual application routes and unresolved sources.
+Source verification confirms a working extraction contract, not a suitable open
+vacancy or permanent availability.
 
-LinkedIn is structurally behind: it scrapes ATS feeds on a cycle (every six
-hours for ATS partners) and then batches alerts into a once-a-day email. The
-job is live on the company's own careers page the moment a recruiter hits
-publish. This polls that source directly.
+## Install and review
 
-## How it works
-
-```
-config/companies.yaml
-        │
-        ▼
-  ATS adapter  ──────────────  8 supported platforms
-        │
-        ▼
-  SQLite: seen this job id before?  ──▶ yes, skip
-        │ no
-        ▼
-  fetch description (lazily — only for new jobs)
-        │
-        ▼
-  score against config/keywords.yaml
-        │
-        ▼
-  score >= MIN_SCORE_TO_ALERT?  ──▶ no, record silently
-        │ yes
-        ▼
-  Telegram
-```
-
-Runs on GitHub Actions every 20 min, 06:00–22:59 UTC, Mon–Sat. The seen-jobs
-SQLite file is committed back to the repo so state survives between runs.
-
-## Supported ATS platforms
-
-| ats | identifier | notes |
-|---|---|---|
-| `personio` | subdomain, or a full host if non-standard | `region: de`/`com` |
-| `greenhouse` | board token | no EU API host exists — token works globally |
-| `ashby` | board name | |
-| `lever` | site slug | `region: eu` for EU-hosted |
-| `teamtailor` | full careers-site base URL | reads `/jobs.rss` |
-| `smartrecruiters` | company id (case-sensitive) | `region: de` filters server-side — **use it**, big boards truncate |
-| `successfactors` | careers-site base URL | reads the undocumented `/sitemal.xml` RSS |
-| `workday` | `tenant/wd/site` | **undocumented endpoint**, expect occasional breakage |
-
-Not supportable: join.com and softgarden (auth-walled), Avature, and custom
-in-house systems. Those companies sit in `companies.yaml` disabled, grouped
-by what to do about them instead.
-
-## Setup
+Python 3.10+ is required; the deployment workflows use Python 3.11.
 
 ```bash
-poetry install
-poetry run pytest                       # 10 tests
-cp .env.example .env                    # add your Telegram bot token + chat id
+python3 -m venv .venv
+.venv/bin/python -m pip install -e . pytest
+cp .env.example .env
 ```
 
-Telegram: message @BotFather, `/newbot`, then message your bot once and read
-`chat.id` from `https://api.telegram.org/bot<TOKEN>/getUpdates`.
-
-## Daily use
+Edit `.env` with your Telegram bot token and chat ID. Keep it private and
+untracked. Existing Poetry users can instead run
+`POETRY_VIRTUALENVS_IN_PROJECT=true poetry install` and use `poetry run`.
 
 ```bash
-# check every enabled company's feed — read-only, no alerts, no db writes
-poetry run python -m job_radar.healthcheck
-poetry run python -m job_radar.healthcheck --sample        # also score 3 jobs each
-poetry run python -m job_radar.healthcheck --ats personio  # narrow it down
+# Unit/regression tests: no live Telegram sends or production DB writes.
+PYTHON_DOTENV_DISABLED=1 TELEGRAM_BOT_TOKEN='' TELEGRAM_CHAT_ID='' \
+  JOB_RADAR_DB_PATH=/tmp/job-radar-tests.sqlite3 .venv/bin/python -m pytest -q
 
-# the actual run
-poetry run python -m job_radar.main
+# Public source requests only; no database or Telegram.
+.venv/bin/python -m job_radar.healthcheck --company "NODE" --sample
+.venv/bin/python -m job_radar.healthcheck --json
 
-# identify an unknown company's ATS from its careers URL
-poetry run python -m job_radar.discover urls.txt
+# Review existing openings before a source's first live run.
+# Outputs eligibility/reasons as JSON lines; no DB writes or Telegram.
+.venv/bin/python -m job_radar.main --review-initial --company "NODE"
+
+# Read persisted source health and delivery counts without polling/migration.
+.venv/bin/python -m job_radar.main --status
 ```
 
-`healthcheck --sample` is the tuning loop: it shows which jobs would alert
-and, crucially, **which keyword caused it**, so a bad alert tells you exactly
-what to fix.
+`healthcheck --sample` enriches sample jobs before applying production
+eligibility rules. `--include-disabled` checks disabled entries only when they
+have an implemented adapter; it does not activate or alter their configuration.
+Whole-source checks and reviews can make many requests; narrow by `--company`
+or `--ats` when investigating one employer.
 
-## Tuning
+## Run one deployment
 
-Everything lives in `config/keywords.yaml`. Scoring is plain weighted
-substring matching — no ML — so any score is explainable in seconds.
+Choose **one polling deployment and one persistent database per Telegram bot**.
+Independent resident and GitHub Actions databases produce duplicate alerts.
+When using the resident service, set the GitHub repository variable
+`JOB_RADAR_DEPLOYMENT` to `service` to disable the scheduled polling workflow.
+Remove that variable only when switching back to the Actions deployment.
+The local process lock prevents simultaneous processes using the same local DB;
+it cannot coordinate independent machines.
 
-| where | high_value | medium_value | exclude |
-|---|---|---|---|
-| title/department | +20 | +8 | **hard reject** |
-| description | +8 | +2 | ignored |
-
-Three rules that matter, all learned from real runs:
-
-- **An exclude term in the title is a hard reject**, not a penalty. A
-  keyword-rich description was out-scoring a −40 penalty, so "Senior Robotics
-  Engineer" alerted anyway.
-- **A lone high-value word found only in the description is discounted to 3.**
-  Big employers open every posting with "…a global leader in robotics…",
-  which was pushing unrelated backend roles over the line.
-- **Description-level excludes are disabled.** They fired on boilerplate
-  ("report to the Head of…", "work with sales") and penalised good jobs.
-
-`location_exclude` is checked against title *and* location, because several
-feeds are global and SuccessFactors bakes the city into the title rather than
-publishing a location field.
-
-Threshold: `MIN_SCORE_TO_ALERT` in `job_radar/config.py`, default 20,
-overridable with `JOB_RADAR_MIN_SCORE`. Swept against 21 real postings: 20
-kept 10/10 good roles with 0/11 bad. Re-sweep if you change keywords much.
+For regular low-latency operation:
 
 ```bash
-JOB_RADAR_MIN_SCORE=0 poetry run python -m job_radar.main   # prove Telegram works
+.venv/bin/python -m job_radar.main --watch --interval 120
 ```
 
-## Deploying
+The watcher wakes after each cycle plus 120 seconds. Each source also has its
+own `poll_interval_seconds` (default 300), persisted next-poll time and failure
+cooldown. Healthy five-minute sources will usually be discovered within that
+interval plus a watcher wake/cycle delay, source publication delay, enrichment
+and delivery time. Slow boards, network failures, rate limits and delivery
+backlogs increase latency. This is polling, not a publication-time webhook.
 
-1. Push to GitHub (private repo — your target-company list is your research).
-2. **Settings → Secrets and variables → Actions**: add `TELEGRAM_BOT_TOKEN`
-   and `TELEGRAM_CHAT_ID`.
-3. **Settings → Actions → General → Workflow permissions → Read and write.**
-   New repos default to read-only, which makes the database commit fail 403
-   while everything else looks green. This is the usual silent failure.
-4. **Actions → Job Radar → Run workflow** — don't wait for cron.
-5. Confirm the log shows `errors=0` and that `data/seen_jobs.sqlite3` got a
-   fresh commit from `job-radar-bot`.
+For a persistent Linux host, [deploy/job-radar.service](deploy/job-radar.service)
+expects an unprivileged `job-radar` user/group, the installed checkout and `.venv`
+at `/opt/job-radar`, and credentials in `/etc/job-radar.env`. Install the service
+unit after preparing those paths. Its `StateDirectory` persists
+`/var/lib/job-radar/seen_jobs.sqlite3`; back up that directory. The supplied unit
+does not install the application, create the user, or configure credentials.
 
-## Inspecting the database
+The [GitHub Actions workflow](.github/workflows/job-radar.yml) is a fallback:
+every 15 minutes, at :07/:22/:37/:52 UTC, every day, plus manual dispatch.
+Add repository secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` and permit
+Actions to write repository contents. Hosted cron may be delayed or skipped and
+does not provide a five-minute service guarantee. Dependencies and polling also
+consume runner time.
 
-```sql
-SELECT company, COUNT(*) n FROM seen_jobs GROUP BY company ORDER BY n DESC;
-SELECT first_seen_at, company, title FROM seen_jobs ORDER BY first_seen_at DESC LIMIT 20;
-SELECT source, COUNT(*) FROM seen_jobs GROUP BY source;
+Actions commits SQLite state even after a partial polling failure and uploads a
+seven-day backup artifact. A failed state push is visible and requires recovery;
+the next run does not automatically restore that artifact. Preserve the latest
+state before resuming, or previously sent messages can repeat. Frequent binary
+database commits grow repository history, especially because source-health
+timestamps change on every successful poll. Persistent local storage is the
+preferred deployment.
+
+## State, migration and delivery
+
+Stop the old runner before upgrading. Back up the existing database while no
+process is writing it; for the default checkout path:
+
+```bash
+mkdir -p "$HOME/job-radar-backups"
+cp data/seen_jobs.sqlite3 "$HOME/job-radar-backups/seen_jobs.sqlite3.before-upgrade"
 ```
 
-Stores `fingerprint, company, source, title, location, url, first_seen_at` —
-not score or description. Use `healthcheck --sample` for scoring questions.
+Back up the configured `JOB_RADAR_DB_PATH` instead when using another location.
+Keep backups outside Git. The first normal run creates additional tables and
+indexes; it retains the original `seen_jobs` rows and their timestamps. Stable
+source IDs and configured `legacy_names` adopt historical display labels.
+Do not delete history to test Telegram or automatically replay old exports.
 
-To force a test alert (a fresh baseline never alerts by design):
+A newly initialized source records its current backlog silently, including an
+explicit initialization marker for a valid empty feed. Its later new vacancies
+can alert. Use `--review-initial` first to inspect currently open jobs, including
+new university sources. `--dry-run` and `--replay --review` also evaluate current
+listings read-only; they never enqueue historical alerts.
 
-```sql
-DELETE FROM seen_jobs WHERE fingerprint IN
-  (SELECT fingerprint FROM seen_jobs WHERE company='NEURA Robotics' LIMIT 5);
+Normal runs persist observations, snapshots, decisions, rule versions, pending
+enrichment and notification outcomes separately. Interrupted evaluations retry;
+missing-detail/uncertain-location reviews retry at bounded hourly intervals.
+Material changes to rejected jobs trigger another evaluation. Changing keywords
+alone does not mass-alert already evaluated history.
+
+Eligible decisions and their outbox messages commit atomically. Confirmed
+Telegram success marks delivery; missing credentials, transport failures and
+rejected API responses leave messages queued with backoff. Delivery is at least
+once: Telegram has no idempotency key, so a lost response after server acceptance
+can cause a duplicate. Pending messages survive restarts.
+
+Each cycle attempts at most 20 messages, paced for one chat; adjust with
+`--max-alerts`. This includes source incident/recovery notices. `--company` and
+`--ats` scope both polling and delivery. A disabled source's pending messages
+remain stored. Persistent source failures produce throttled incidents, reminders
+and recovery notices; inspect `--status` for last success and next retry.
+One-shot runs exit nonzero on partial fetch, evaluation or delivery failures;
+the watcher continues polling healthy sources.
+
+## Eligibility and configuration
+
+`config/companies.yaml` contains monitored employers/labs and the preserved
+manual application/research backlog. Entries without a verified usable source
+remain disabled. Existing email/form instructions and company notes are retained.
+
+Useful per-source fields:
+
+| Field | Meaning |
+|---|---|
+| `source_id` | Stable identity; retain it when changing a display label or URL |
+| `legacy_names` | Historical display labels to adopt during migration |
+| `poll_interval_seconds` | Source polling interval, at least 60 seconds |
+| `default_country: DE` | Only for a verified German-only source, never a global company board |
+| `category` | `industry` or `research` |
+| `careers_url`, `status`, `verified_at` | Source provenance and verification state |
+| `options` | Adapter-specific extraction, pagination or country-facet settings |
+
+Country eligibility precedes ranking: a German work location must be confirmed.
+German-inclusive multi-location jobs can qualify; unknown geography is retained
+for review instead of being guessed from employer headquarters. Core robotics
+work must appear in the role or actual task evidence. General automation,
+mechatronics, department names and company introductions alone do not qualify.
+Development/research and deployment/application engineering are separate tracks.
+
+Graduate-level seniority/function checks remain in effect. Doctoral student and
+PhD-thesis titles are treated before undergraduate, internship and student-job
+exclusions. A research assistant job, E13 salary grade, or mention of a PhD does
+not itself establish a funded doctorate. Alerts include available employer/lab,
+deadline, employment and funding metadata; verify admission and contract details.
+
+`config/keywords.yaml` provides explainable ranking; `JOB_RADAR_MIN_SCORE`
+defaults to 20. A higher score never overrides country or role eligibility.
+Conservative duplicate grouping uses requisition/location or strong content
+evidence. Uncertain translations remain separate to avoid hiding distinct jobs.
+
+## Sources and practical limits
+
+Adapters cover Personio, Greenhouse, Lever, Ashby, Teamtailor, SmartRecruiters,
+SuccessFactors, Workday, Recruitee, Peonity and explicitly configured HTML pages.
+See each adapter and the audit for identifier formats and verified extraction
+rules. Test a new source through the actual adapter before enabling it.
+
+Paginated sources must complete or fail visibly rather than silently return an
+arbitrary slice. Workday uses discovered German country facets when available;
+pagination caps and source-specific configuration can still require attention.
+Workday CXS and SuccessFactors' career-site RSS are undocumented interfaces.
+Malformed feeds, changed HTML/schema and unsupported JavaScript-only pages need
+source maintenance. An HTTP 200 response alone is not a valid empty job board.
+
+Research standing calls are labelled **Research opportunity**. Relevant page
+content revisions create reviewable new candidates; they are not automatically
+claims of newly funded vacancies. Individual vacancies, standing recruitment and
+annual PhD programme calls need different deadline/funding interpretation.
+Use direct lab sources alongside [EURAXESS](https://euraxess.ec.europa.eu/jobs/search),
+[PhDGermany](https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/)
+and [academics](https://www.academics.de/stellenanzeigen).
+
+The database is a historical observation/delivery ledger, not proof that all
+stored vacancies are still open. Alert-only historical logs cannot measure
+missed jobs. No endpoint test sends applications, subscribes to services or
+requires a Telegram test message.
+
+## Shareable full diagnostics
+
+```bash
+PYTHON_DOTENV_DISABLED=1 TELEGRAM_BOT_TOKEN='' TELEGRAM_CHAT_ID='' \
+  .venv/bin/python -m job_radar.diagnose --output /tmp/job-radar-diagnostic.jsonl
 ```
-Deleting only *some* of a company's rows matters — delete all of them and the
-company re-baselines silently instead.
 
-## Known limitations
+This checks every enabled listing and attempts enrichment/evaluation of every
+job, including rejected jobs. Disabled/manual sources are inventoried, not
+requested. It follows the live preparation/enrichment path, records each failure
+without abandoning unrelated jobs, and saves JSON lines incrementally. A rate
+limit stops that source's remaining detail requests and explicitly marks them
+unexamined; other sources continue. It never opens SQLite or sends Telegram.
+The report redacts credential-shaped tokens and secret query parameters; it
+contains public job text excerpts and the target-company catalog.
 
-- **Baselining is per company.** The first time a company is seen, its whole
-  board is recorded with no alerts. That's what lets you enable 20 companies
-  at once without a flood. Silence after adding a company is correct.
-- **Airbus returns 500 = the page cap.** Workday has no simple country
-  filter, so its French roles bloat the database. They score below threshold,
-  so they don't alert.
-- **Some Personio tenants publish no descriptions** (cellumation, Unchained,
-  fruitcore), so those fall back to title-only scoring.
-- **The seen-jobs DB is committed on every change.** Git can't delta binaries,
-  so history grows. If the repo gets heavy, lower `MAX_PAGES` in the Workday
-  and SmartRecruiters adapters or move the DB to the Actions cache.
-- **`discover.py` is weak.** It does a plain HTTP GET and greps for ATS URL
-  patterns, so it misses JS-rendered careers pages — which is most of them.
-  Clicking Apply on a real posting and reading the domain is more reliable.
+This can take substantially longer than a listing healthcheck because thousands
+of detail requests may be needed. Progress appears in the terminal. Ctrl+C
+retains a partial report. Attach the complete file for review rather than pasting
+thousands of lines; an error exit code does not mean the report was lost.
+A report helps identify extraction/classification problems but cannot prove
+that all bugs or missed vacancies have been discovered.
+
+## Nationwide university/research discovery
+
+Enabled national portals: **academics nationwide** and **DAAD PhDGermany
+nationwide**, with complete advertised pagination and detail identity checks.
+These supplement direct university/lab and institute sources. They are broad
+aggregators, not a guarantee of every university vacancy or immediate employer
+publication-time detection. Research stays/programmes are distinguished from
+full doctoral employment; Germany and robotics eligibility still apply.
+
+```bash
+.venv/bin/python -m job_radar.healthcheck --company nationwide --sample
+.venv/bin/python -m job_radar.main --review-initial --company nationwide
+PYTHON_DOTENV_DISABLED=1 TELEGRAM_BOT_TOKEN='' TELEGRAM_CHAT_ID='' \
+  .venv/bin/python -m job_radar.diagnose --company nationwide \
+  --output /tmp/job-radar-nationwide-diagnostic.jsonl
+```
+
+The full diagnostic checks hundreds of adverts and is slower than a listing
+check. Both new portals baseline silently on their first normal polling run,
+so review existing offers first. EURAXESS filtered searches and Academic Positions
+returned HTTP 403 to public automated requests and remain disabled; native
+email alerts are a manual alternative, not a configured integration.
+See [diagnostic review](docs/diagnostic-review.md) and
+[national-source verification](docs/nationwide-source-verification.json).

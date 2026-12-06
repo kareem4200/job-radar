@@ -1,48 +1,30 @@
-import requests
-
-from job_radar.adapters.base import JobAdapter
+from job_radar import http
+from job_radar.adapters.base import JobAdapter, countries_in, list_field, validate_jobs
 from job_radar.config import CompanyConfig
 from job_radar.models import RawJob
 
 
 class AshbyAdapter(JobAdapter):
-    """Ashby's public Job Posting API. No authentication required.
-
-    Popular with VC-backed startups (OpenAI, Cohere, Ramp, Linear, and
-    several German robotics companies incl. Sereact and RobCo use it).
-
-    Endpoint: GET https://api.ashbyhq.com/posting-api/job-board/{name}?includeCompensation=true
-    """
-
     ats_name = "ashby"
     BASE_URL = "https://api.ashbyhq.com/posting-api/job-board/{name}"
 
     def fetch_jobs(self, company: CompanyConfig) -> list[RawJob]:
-        url = self.BASE_URL.format(name=company.identifier)
-        resp = requests.get(
-            url,
-            params={"includeCompensation": "true"},
-            timeout=20,
-            headers={"User-Agent": "job-radar/0.1"},
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
+        data = http.json_data(http.get(self.BASE_URL.format(name=company.identifier)))
         jobs = []
-        for j in data.get("jobs", []):
-            if j.get("isListed") is False:
-                continue  # unlisted roles shouldn't appear on a public board
-            jobs.append(
-                RawJob(
-                    source=self.ats_name,
-                    company=company.name,
-                    external_id=str(j.get("id")),
-                    title=j.get("title", ""),
-                    location=j.get("location", ""),
-                    url=j.get("jobUrl") or j.get("applyUrl", ""),
-                    updated_at=j.get("publishedAt"),
-                    department=j.get("department") or j.get("team"),
-                    description=j.get("descriptionPlain") or j.get("descriptionHtml"),
-                )
-            )
-        return jobs
+        for item in list_field(data, "jobs"):
+            if item.get("isListed") is False:
+                continue
+            locations = [item.get("location", "")]
+            for extra in item.get("secondaryLocations") or []:
+                location = extra.get("location") or extra.get("name") or ""
+                if location and location not in locations:
+                    locations.append(location)
+            jobs.append(RawJob(
+                source=self.ats_name, company=company.name, external_id=str(item.get("id") or ""),
+                title=item.get("title") or "", location="; ".join(filter(None, locations)),
+                url=item.get("jobUrl") or item.get("applyUrl") or "",
+                updated_at=item.get("publishedAt"), department=item.get("department") or item.get("team"),
+                description=item.get("descriptionPlain") or item.get("descriptionHtml"),
+                countries=countries_in(item), employment_type=item.get("employmentType"),
+            ))
+        return validate_jobs(jobs, company)

@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Optional
 
 
@@ -6,7 +6,7 @@ from typing import Optional
 class RawJob:
     """A job posting normalized to a common shape, regardless of which ATS it came from."""
 
-    source: str  # "greenhouse" | "personio" | "lever"
+    source: str  # Provider registry key.
     company: str  # display name, from companies.yaml
     external_id: str  # id as given by the ATS itself
     title: str
@@ -18,13 +18,25 @@ class RawJob:
     # adapter's list call, or lazily via adapter.fetch_description() for
     # ATSs whose list endpoint omits it (SmartRecruiters, Workday).
     description: Optional[str] = None
+    source_id: Optional[str] = None
+    countries: list[str] = field(default_factory=list)
+    requisition_id: Optional[str] = None
+    employer: Optional[str] = None
+    deadline: Optional[str] = None
+    employment_type: Optional[str] = None
+    funding: Optional[str] = None
+    responsibilities: Optional[str] = None
+    listing_signature: Optional[str] = None
 
     @property
     def fingerprint(self) -> str:
         """Stable unique key used for de-duplication and storage.
 
-        Deliberately scoped to (source, company, external_id) rather than a
-        content hash, so an edited job (e.g. a typo fix) does not re-trigger
-        an alert as if it were a brand-new posting.
+        Configured sources use stable source_id + external_id. The old
+        source/company/id format remains available for legacy migration.
+        Edited ordinary postings do not become new identities; explicitly
+        configured research standing calls have content-versioned IDs.
         """
+        if self.source_id:
+            return f"{self.source_id}:{self.external_id}"
         return f"{self.source}:{self.company}:{self.external_id}"

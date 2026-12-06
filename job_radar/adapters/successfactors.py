@@ -1,151 +1,117 @@
+import re
 import xml.etree.ElementTree as ET
 
-import requests
-
-from job_radar.adapters.base import JobAdapter
+from job_radar import http
+from job_radar.adapters.base import JobAdapter, validate_jobs
 from job_radar.config import CompanyConfig
+from job_radar.http import SourceError
 from job_radar.models import RawJob
 
 
-def _local(tag: str) -> str:
-    """Tag name without its XML namespace ('{http://...}item' -> 'item')."""
+def _local(tag):
     return tag.rsplit("}", 1)[-1]
 
 
 class SuccessFactorsAdapter(JobAdapter):
-    """SAP SuccessFactors jobs, via the public career-site feed.
+    """Public career RSS, with an explicit verified HTML fallback option.
 
-    TWO MODES, chosen by the shape of `identifier`:
-
-    1. RSS MODE (recommended) - identifier is the career-site base URL:
-           identifier: https://jobs.dlr.de
-       Fetches {base}/sitemal.xml. That is not a typo on our end: every
-       SuccessFactors Recruiting Marketing instance serves an RSS 1.0
-       document at the misspelt "sitemal.xml" path listing every posted job.
-       It is undocumented by SAP but consistent across instances.
-
-    2. LEGACY MODE - identifier is a bare company id, region is the career
-       host:
-           identifier: dlrdeutsch
-           region: career5.successfactors.eu
-       Uses the SAP-documented feed (KB 2428902):
-           /career?company=X&career_ns=job_listing_summary&resultType=XML
-       In practice this returned an HTML error page for most tenants we
-       tried (KUKA, SICK, Fraunhofer, Schaeffler) and an empty document for
-       the rest (DLR, Festo), so it is kept only as a fallback.
-
-    Prefer mode 1. Verify by opening {base}/sitemal.xml in a browser first:
-    if you get XML, the adapter will work; if you get a 404 or HTML, that
-    tenant doesn't serve it and the company can't be polled.
+    /sitemal.xml is undocumented. A failure is an outage, not an empty board.
+    Configure fallback_url only after verifying that its HTML listing is complete
+    (or all jobs are present on one page); generic company HTML is insufficient.
     """
-
     ats_name = "successfactors"
     DEFAULT_HOST = "career4.successfactors.com"
 
     def fetch_jobs(self, company: CompanyConfig) -> list[RawJob]:
         if company.identifier.startswith("http"):
-            return self._fetch_rss(company)
+            try:
+                return self._fetch_rss(company)
+            except SourceError as exc:
+                if exc.status_code not in {404, 410} or not company.options.get("fallback_url"):
+                    raise
+                return self._fetch_html_fallback(company)
         return self._fetch_legacy(company)
 
-    # ---------- mode 1: career-site RSS ----------
-    def _fetch_rss(self, company: CompanyConfig) -> list[RawJob]:
-        base = company.identifier.rstrip("/")
-        resp = requests.get(
-            f"{base}/sitemal.xml",
-            timeout=30,
-            headers={"User-Agent": "job-radar/0.1"},
-        )
-        resp.raise_for_status()
-        self._assert_xml(resp, f"{base}/sitemal.xml")
+    @staticmethod
+    def _xml(response):
+        try:
+            return ET.fromstring(response.content)
+        except ET.ParseError:
+            raise SourceError("SuccessFactors returned HTML or invalid XML") from None
 
-        root = ET.fromstring(resp.content)
+    def _fetch_rss(self, company):
+        response = http.get(f"{company.identifier.rstrip('/')}/sitemal.xml")
+        root = self._xml(response)
+        if _local(root.tag) not in {"rss", "RDF", "feed"}:
+            raise SourceError("SuccessFactors RSS root changed")
         jobs = []
         for item in root.iter():
             if _local(item.tag) != "item":
                 continue
-            fields = {_local(c.tag): (c.text or "").strip() for c in item}
+            fields = {_local(child.tag): (child.text or "").strip() for child in item}
             link = fields.get("link", "")
-            title = fields.get("title", "")
-            if not link and not title:
-                continue
-            # Job URLs look like /job/<City>-<Title>/<id>/ - the numeric
-            # segment is the stable id.
-            segs = [s for s in link.rstrip("/").split("/") if s]
-            external_id = next(
-                (s for s in reversed(segs) if s.isdigit()), link or title
-            )
-            jobs.append(
-                RawJob(
-                    source=self.ats_name,
-                    company=company.name,
-                    external_id=external_id,
-                    title=title,
-                    location="",  # not carried in this feed
-                    url=link,
-                    updated_at=fields.get("date") or fields.get("pubDate") or None,
-                    department=None,
-                    description=fields.get("description") or None,
-                )
-            )
-        return jobs
+            segments = link.rstrip("/").split("/")
+            identifier = next((segment for segment in reversed(segments) if segment.isdigit()), link)
+            jobs.append(RawJob(
+                source=self.ats_name, company=company.name, external_id=identifier,
+                title=fields.get("title", ""), location=fields.get("location", ""), url=link,
+                updated_at=fields.get("date") or fields.get("pubDate") or None,
+                department=fields.get("department") or None,
+                description=fields.get("description") or None,
+                employer=fields.get("company") or None,
+                requisition_id=identifier if identifier.isdigit() else None,
+            ))
+        return validate_jobs(jobs, company)
 
-    # ---------- mode 2: legacy documented feed ----------
-    def _fetch_legacy(self, company: CompanyConfig) -> list[RawJob]:
-        host = company.region or self.DEFAULT_HOST
-        url = f"https://{host}/career"
-        resp = requests.get(
-            url,
-            params={
-                "company": company.identifier,
-                "career_ns": "job_listing_summary",
-                "resultType": "XML",
-            },
-            timeout=30,
-            headers={"User-Agent": "job-radar/0.1"},
-        )
-        resp.raise_for_status()
-        self._assert_xml(resp, url)
+    def _fetch_html_fallback(self, company):
+        from dataclasses import replace
+        from job_radar.adapters.html import HTMLAdapter, parse_page
+        url = company.options["fallback_url"]
+        response = http.get(url)
+        page = parse_page(response)
+        # Avoid silently baselining just the first 25 rows of a large board.
+        if any(re.search(r"[?&](?:startrow|page|offset)=", href) for href, _ in page.links):
+            raise SourceError("SuccessFactors HTML fallback is paginated; complete feed required")
+        fallback = replace(company, identifier=url, options={
+            **company.options,
+            "job_link_pattern": company.options.get("fallback_job_pattern", r"/job/.+/\d+/?$"),
+            "listing_marker": company.options.get("fallback_listing_marker", r"search|jobs|stellen"),
+        })
+        jobs = HTMLAdapter().fetch_jobs(fallback)
+        for job in jobs:
+            job.source = self.ats_name
+            numeric = next((segment for segment in reversed(job.url.rstrip("/").split("/")) if segment.isdigit()), None)
+            if numeric:
+                job.external_id = numeric
+                job.requisition_id = numeric
+        return validate_jobs(jobs, company)
 
-        root = ET.fromstring(resp.content)
-
-        def text(node, *names):
-            for n in names:
-                v = node.findtext(n)
-                if v and v.strip():
-                    return v.strip()
-            return ""
-
+    def _fetch_legacy(self, company):
+        response = http.get(f"https://{company.region or self.DEFAULT_HOST}/career", params={"company": company.identifier, "career_ns": "job_listing_summary", "resultType": "XML"})
+        root = self._xml(response)
+        if _local(root.tag).lower() not in {"jobs", "job", "joblist", "joblistings", "career"}:
+            raise SourceError("SuccessFactors legacy XML root changed")
         jobs = []
-        for j in list(root.iter("job")) + list(root.iter("jobs")):
-            jid = text(j, "jobReqId", "id", "jobId", "requisitionId")
-            title = text(j, "jobTitle", "title", "jobReqTitle")
-            if not jid and not title:
+        for item in root.iter():
+            if _local(item.tag).lower() not in {"job", "jobs"}:
                 continue
-            jobs.append(
-                RawJob(
-                    source=self.ats_name,
-                    company=company.name,
-                    external_id=jid or title,
-                    title=title,
-                    location=text(j, "location", "city", "jobLocation"),
-                    url=text(j, "jobUrl", "url", "applyUrl"),
-                    updated_at=text(j, "postedDate", "lastModified") or None,
-                    department=text(j, "department", "businessUnit") or None,
-                    description=text(j, "jobDescription", "description") or None,
-                )
-            )
-        return jobs
+            fields = {_local(child.tag): (child.text or "").strip() for child in item}
+            title = fields.get("jobTitle") or fields.get("title") or fields.get("jobReqTitle")
+            if not title:
+                continue
+            identifier = fields.get("jobReqId") or fields.get("id") or fields.get("jobId") or fields.get("requisitionId") or ""
+            jobs.append(RawJob(
+                source=self.ats_name, company=company.name, external_id=identifier, title=title,
+                location=fields.get("location") or fields.get("city") or fields.get("jobLocation") or "",
+                url=fields.get("jobUrl") or fields.get("url") or fields.get("applyUrl") or "",
+                description=fields.get("jobDescription") or fields.get("description") or None,
+                updated_at=fields.get("postedDate") or fields.get("lastModified") or None,
+                department=fields.get("department") or fields.get("businessUnit") or None,
+            ))
+        return validate_jobs(jobs, company)
 
-    @staticmethod
-    def _assert_xml(resp, url: str) -> None:
-        """Fail with a readable message instead of a cryptic parse error.
-
-        SuccessFactors answers 200-with-HTML when a feed isn't enabled, which
-        surfaced as 'not well-formed (invalid token): line 26, column 1' -
-        useless for diagnosis.
-        """
-        head = resp.content[:200].lstrip().lower()
-        if head.startswith(b"<!doctype html") or head.startswith(b"<html"):
-            raise ValueError(
-                f"returned HTML, not XML - feed not enabled for this tenant ({url})"
-            )
+    def fetch_description(self, company, job):
+        if company.options.get("fallback_url") and job.description is None:
+            from job_radar.adapters.html import HTMLAdapter
+            return HTMLAdapter().fetch_description(company, job)
+        return None

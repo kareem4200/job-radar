@@ -1,22 +1,7 @@
-# Keyword lists used by job_radar/filters.py.
-#
-# Matching is case-insensitive substring matching against "<title> <department>".
-# NOTE: the job DESCRIPTION is not searched. That's the single biggest
-# limitation here - a role whose title is generic but whose description is
-# full of ROS2 will be missed. Worth revisiting if you see that happening.
-#
-# Scoring: high_value = +20, medium_value = +8, exclude = -40.
-#
-# >>> SET JOB_RADAR_MIN_SCORE=20 <<<
-# The default of 15 means TWO medium keywords (8+8=16) fire an alert with no
-# robotics content at all - e.g. "Embedded Software Engineer (C++)". Harmless
-# with 20-person startups; unusable now that Bosch Group, Continental and all
-# ~75 Fraunhofer institutes are in the feed. At 20, only a high_value hit can
-# trigger an alert, and medium_value just ranks what got through.
-#
-# Substring matching cuts both ways: "ros2" also matches inside other words,
-# and short tokens are risky - which is why "ros" alone is NOT in the list
-# (it would match "across", "microscopy", "Rostock").
+# Explainable ranking after independent Germany, robotics-work and role gates.
+# Title hits are strongest; department/company text alone never establishes fit.
+# See job_radar/filters.py and docs/architecture.md for eligibility rules.
+# Default threshold: 20. General engineering terms only support robot evidence.
 
 high_value:
   # --- English ---
@@ -36,8 +21,6 @@ high_value:
   - perception
   - computer vision
   - machine vision
-  - controls engineer
-  - control systems
   - embedded robotics
   - reinforcement learning
   - imitation learning
@@ -50,12 +33,13 @@ high_value:
 
   # --- German (added for KUKA, Festo, SICK, DLR, Fraunhofer, Blickfeld) ---
   - bildverarbeitung       # THE German term for computer vision - was missing
-  - autonome               # autonome Systeme / autonomes Fahren
-  - regelungstechnik
   - bahnplanung            # trajectory planning
-  - mechatronik
 
 medium_value:
+  - controls engineer
+  - control systems
+  - regelungstechnik
+  - mechatronik
   # Boosters, not triggers. On their own these should never alert.
   - c++
   - python
@@ -191,14 +175,10 @@ exclude:
   - tech lead
   - "stud."
 
-  # --- French-language postings (Airbus' board is France-heavy) ---
+  # Country eligibility is resolved independently; job language is not country.
   # "Spécialiste en Ingénierie, Systèmes de Contrôle de vol" alerted at 20:
   # a flight-control role, not robotics. Airbus publishes no usable location
   # for these, so match the language instead.
-  - spécialiste
-  - ingénieur
-  - développement
-  - systèmes
 
   # --- Placeholder / speculative postings, not real vacancies ---
   # These are permanent "send us your CV" entries. They score well because
@@ -225,12 +205,8 @@ exclude:
   #   normally. Add them here if you only want industry roles.
 
 
-# Locations to hard-reject, matched against the job's location field.
-# Several feeds (Bosch, Airbus, Festo, SICK, Schaeffler) are GLOBAL: the
-# first real run surfaced roles in Canton MA, Troy MI, Bangalore and
-# Toulouse. Jobs with an EMPTY location are always kept, because some feeds
-# (SuccessFactors RSS) simply don't publish one.
-# Add to this list whenever a foreign location slips through.
+# Legacy secondary hints for score-only compatibility. The production pipeline
+# requires positive Germany evidence and retains unknowns for review.
 location_exclude:
   - ", us"
   - " usa"

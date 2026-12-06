@@ -8,6 +8,8 @@ dist/
 *.egg-info/
 .vscode/
 urls.txt
+*.sqlite3.lock
+*.sqlite3-journal
 
 # NOTE: data/seen_jobs.sqlite3 is intentionally NOT ignored.
 # The GitHub Action commits it back to the repo after every run so that
