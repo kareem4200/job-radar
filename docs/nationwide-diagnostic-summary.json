@@ -1,0 +1,582 @@
+{
+  "checked_at": "2026-12-06",
+  "initial_exhaustive_run": {
+    "type": "summary",
+    "sources": 2,
+    "jobs": 439,
+    "ineligible": 399,
+    "job_errors": 39,
+    "eligible": 1,
+    "disabled": 1
+  },
+  "verification_mode": "Full diagnostic followed by targeted rechecks of every failed detail after corrections; original successful details were not redundantly re-requested.",
+  "failed_details_rechecked": 39,
+  "remaining_detail_errors": 0,
+  "database_changes": false,
+  "telegram_sends": false,
+  "automated_tests_passed": 218,
+  "resolved_details": [
+    {
+      "company": "academics nationwide",
+      "id": "1112888",
+      "url": "https://www.academics.de/jobs/geschaeftsfuehrung-m-w-d-energie-und-klimaschutzagentur-rheinland-pfalz-gmbh-1112888",
+      "status": "ok",
+      "title": "Geschäftsführung (m/w/d)",
+      "location": "Kaiserslautern",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112898",
+      "url": "https://www.academics.de/jobs/professur-w2-wirtschaftsinformatik-digitale-infrastruktur-hochschule-wismar-1112898",
+      "status": "ok",
+      "title": "Professur W2 Wirtschaftsinformatik / Digitale Infrastruktur",
+      "location": "Wismar",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112873",
+      "url": "https://www.academics.de/jobs/professur-fuer-digitale-verlaufsdiagnostik-und-beratung-in-der-sonderpaedagogik-w2-carl-von-ossietzky-universitaet-oldenburg-1112873",
+      "status": "ok",
+      "title": "Professur für Digitale Verlaufsdiagnostik und Beratung",
+      "location": "der Sonderpädagogik (W2) in Oldenburg",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112892",
+      "url": "https://www.academics.de/jobs/professor-in-m-w-d-fuer-das-lehrgebiet-baukonstruktion-und-bauleitplanung-technische-hochschule-deggendorf-thd-1112892",
+      "status": "ok",
+      "title": "Professor/in (m/w/d) für das Lehrgebiet „Baukonstruktion und Bauleitplanung“",
+      "location": "Deggendorf",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "seniority",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112891",
+      "url": "https://www.academics.de/jobs/professor-in-m-w-d-fuer-das-lehrgebiet-siedlungswasserwirtschaft-und-umwelttechnik-technische-hochschule-deggendorf-thd-1112891",
+      "status": "ok",
+      "title": "Professor/in (m/w/d) für das Lehrgebiet „Siedlungswasserwirtschaft und Umwelttechnik“",
+      "location": "Deggendorf",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "seniority",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112923",
+      "url": "https://www.academics.de/jobs/professur-open-rank-assistenzprofessur-tenure-track-oder-ausserordentliche-professur-fuer-den-bereich-der-historischen-forschung-und-der-geschichte-des-altkatholizismus-100-universitaet-bern-1112923",
+      "status": "ok",
+      "title": "Professur open rank (Assistenzprofessur Tenure Track oder ausserordentliche Professur) für den Bereich der historischen Forschung und der Geschichte des Altkatholizismus (100%)",
+      "location": "Bern",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112872",
+      "url": "https://www.academics.de/jobs/w2-professur-im-bereich-wurzel-mikrobiom-interaktionen-heinrich-heine-universitaet-duesseldorf-1112872",
+      "status": "ok",
+      "title": "W2-Professur im Bereich „Wurzel-Mikrobiom-Interaktionen“",
+      "location": "Düsseldorf",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112919",
+      "url": "https://www.academics.de/jobs/universitaetsprofessur-fuer-freshwater-science-freie-universitaet-berlin-1112919",
+      "status": "ok",
+      "title": "Universitätsprofessur für Freshwater Science",
+      "location": "Berlin",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112890",
+      "url": "https://www.academics.de/jobs/universitaetsprofessur-fuer-geschichte-und-kultur-islamisch-gepraegter-gesellschaften-freie-universitaet-berlin-1112890",
+      "status": "ok",
+      "title": "Universitätsprofessur für Geschichte und Kultur islamisch geprägter Gesellschaften",
+      "location": "Berlin",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112886",
+      "url": "https://www.academics.de/jobs/w2-professur-fuer-geologie-lbesg-m-w-d-universitaet-trier-1112886",
+      "status": "ok",
+      "title": "W2-Professur für Geologie  (LBesG) (m/w/d)",
+      "location": "Trier",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112885",
+      "url": "https://www.academics.de/jobs/post-doc-mitarbeiter-in-m-w-d-paedagogische-hochschule-schwaebisch-gmuend-1112885",
+      "status": "ok",
+      "title": "Post-Doc Mitarbeiter:in (m/w/d)",
+      "location": "Schwäbisch Gmünd",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112921",
+      "url": "https://www.academics.de/jobs/professur-w3-transformation-vernetzter-verkehrssysteme-brandenburgische-technische-universitaet-cottbus-senftenberg-btu-1112921",
+      "status": "ok",
+      "title": "Professur (W3) Transformation vernetzter  Verkehrssysteme",
+      "location": "Cottbus",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112874",
+      "url": "https://www.academics.de/jobs/open-rank-professur-w2-w3-fuer-das-fach-geschichte-des-mittelalters-heinrich-heine-universitaet-duesseldorf-1112874",
+      "status": "ok",
+      "title": "Open-Rank-Professur (W2 / W3) für das Fach Geschichte des Mittelalters",
+      "location": "Düsseldorf",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112889",
+      "url": "https://www.academics.de/jobs/kanzler-in-m-w-d-hochschule-fuer-musik-und-theater-muenchen-1112889",
+      "status": "ok",
+      "title": "Kanzler*in (m/w/d)",
+      "location": "München",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112018",
+      "url": "https://www.academics.de/jobs/w3-professur-fuer-plastische-hand-und-wiederherstellungschirurgie-medizinische-hochschule-hannover-mhh-1112018",
+      "status": "ok",
+      "title": "W3-Professur für Plastische, Hand-  und Wiederherstellungschirurgie",
+      "location": "Hannover",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112746",
+      "url": "https://www.academics.de/jobs/beigeordneter-m-w-d-fuer-den-geschaeftsbereich-kultur-und-sport-stadt-halle-saale-personalamt-1112746",
+      "status": "ok",
+      "title": "Beigeordneter (m/w/d) für den Geschäftsbereich Kultur und Sport",
+      "location": "Halle (Saale)",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112797",
+      "url": "https://www.academics.de/jobs/hamburger-wissenschaftspreis-akademie-der-wissenschaften-in-hamburg-1112797",
+      "status": "ok",
+      "title": "Hamburger Wissenschaftspreis",
+      "location": "Hamburg",
+      "eligible": false,
+      "reasons": [
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112799",
+      "url": "https://www.academics.de/jobs/professuren-w2-lbeso-w-hochschule-fuer-polizei-und-oeffentliche-verwaltung-nordrhein-westfalen-1112799",
+      "status": "ok",
+      "title": "Professuren (W2 LBesO W)",
+      "location": "Gelsenkirchen",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112798",
+      "url": "https://www.academics.de/jobs/dozenturen-a-13-a-14-lbeso-a-nrw-hochschule-fuer-polizei-und-oeffentliche-verwaltung-nordrhein-westfalen-1112798",
+      "status": "ok",
+      "title": "Dozenturen (A 13/ A 14 LBesO A NRW)",
+      "location": "Gelsenkirchen",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112793",
+      "url": "https://www.academics.de/jobs/praesidentin-praesident-w-m-d-staatliche-hochschule-fuer-musik-und-darstellende-kunst-mannheim-1112793",
+      "status": "ok",
+      "title": "Präsidentin / Präsident (w/m/d)",
+      "location": "Mannheim",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112850",
+      "url": "https://www.academics.de/jobs/professur-w2-wirtschaftspsychologie-und-management-westfaelische-hochschule-1112850",
+      "status": "ok",
+      "title": "Professur (W2) Wirtschaftspsychologie und Management",
+      "location": "Bocholt",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112849",
+      "url": "https://www.academics.de/jobs/professur-w2-volkswirtschaftslehre-und-quantitative-methoden-westfaelische-hochschule-1112849",
+      "status": "ok",
+      "title": "Professur (W2) Volkswirtschaftslehre und Quantitative Methoden",
+      "location": "Bocholt",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112677",
+      "url": "https://www.academics.de/jobs/kaufmaennische-geschaeftsfuehrung-m-w-d-linden-museum-stuttgart-1112677",
+      "status": "ok",
+      "title": "Kaufmännische Geschäftsführung (m/w/d)",
+      "location": "Stuttgart",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112622",
+      "url": "https://www.academics.de/jobs/w1-professur-tenure-track-nach-w3-fuer-ernaehrungs-und-konsumbildung-m-w-d-paedagogische-hochschule-freiburg-1112622",
+      "status": "ok",
+      "title": "W1-Professur (Tenure Track nach W3) für Ernährungs- und Konsumbildung (m/w/d)",
+      "location": "Freiburg im Breisgau",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112676",
+      "url": "https://www.academics.de/jobs/w-2-qualifikationsprofessur-mit-entwicklungszusage-nach-w-2-hydrogeologie-universitaet-kassel-1112676",
+      "status": "ok",
+      "title": "W 2-Qualifikationsprofessur mit Entwicklungszusage nach W 2 „Hydrogeologie“",
+      "location": "Kassel",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112599",
+      "url": "https://www.academics.de/jobs/universitaetsprofessur-fuer-entwicklung-im-kindes-und-jugendalter-mit-dem-schwerpunkt-heterogenitaet-in-der-inklusiven-schulischen-bildung-freie-universitaet-berlin-1112599",
+      "status": "ok",
+      "title": "Universitätsprofessur für Entwicklung im Kindes- und Jugendalter mit dem Schwerpunkt Heterogenität",
+      "location": "der inklusiven schulischen Bildung in Berlin",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112691",
+      "url": "https://www.academics.de/jobs/w2-universitaetsprofessur-entwicklungsabhaengige-praezisionspsychiatrie-und-hirnstimulation-tenure-track-w2-universitaetsklinikum-der-rwth-aachen-1112691",
+      "status": "ok",
+      "title": "W2-Universitätsprofessur Entwicklungsabhängige Präzisionspsychiatrie und Hirnstimulation (Tenure Track W2)",
+      "location": "Aachen",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112692",
+      "url": "https://www.academics.de/jobs/w2-universitaetsprofessur-respiratorisches-bioengineering-komplexe-gewebemodelle-tenure-track-w2-universitaetsklinikum-der-rwth-aachen-1112692",
+      "status": "ok",
+      "title": "W2-Universitätsprofessur Respiratorisches Bioengineering & Komplexe Gewebemodelle (Tenure Track W2)",
+      "location": "Aachen",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112679",
+      "url": "https://www.academics.de/jobs/w2-professur-nachhaltige-gueterverkehrssysteme-und-verkehrslogistik-universitaet-kassel-1112679",
+      "status": "ok",
+      "title": "W2-Professur „Nachhaltige Güterverkehrssysteme und Verkehrslogistik“",
+      "location": "Kassel",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112693",
+      "url": "https://www.academics.de/jobs/praesidentin-praesident-m-w-d-hochschule-fuer-technik-und-wirtschaft-des-saarlandes-htw-saar-1112693",
+      "status": "ok",
+      "title": "Präsidentin / Präsident (m/w/d)",
+      "location": "Saarbrücken",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112680",
+      "url": "https://www.academics.de/jobs/professur-fuer-allgemeine-betriebswirtschaftslehre-mit-schwerpunkt-gesundheitsmanagement-hochschule-schmalkalden-1112680",
+      "status": "ok",
+      "title": "Professur für   Allgemeine Betriebswirtschaftslehre mit  Schwerpunkt Gesundheitsmanagement",
+      "location": "Schmalkalden",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112694",
+      "url": "https://www.academics.de/jobs/w3-universitaetsprofessur-ki-gestuetzte-systemmedizin-universitaetsklinikum-der-rwth-aachen-1112694",
+      "status": "ok",
+      "title": "W3-Universitätsprofessur KI-gestützte Systemmedizin",
+      "location": "Aachen",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112666",
+      "url": "https://www.academics.de/jobs/universitaetsprofessur-fuer-alte-geschichte-freie-universitaet-berlin-1112666",
+      "status": "ok",
+      "title": "Universitätsprofessur für Alte Geschichte",
+      "location": "Berlin",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1111841",
+      "url": "https://www.academics.de/jobs/professur-w2-fuer-computerbasierte-methoden-in-tragwerksentwurf-und-konstruktion-technische-hochschule-luebeck-1111841",
+      "status": "ok",
+      "title": "Professur W2 für computerbasierte Methoden",
+      "location": " Tragwerksentwurf und Konstruktion in Lübeck",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112520",
+      "url": "https://www.academics.de/jobs/professur-fuer-raumplanung-technische-hochschule-koeln-1112520",
+      "status": "ok",
+      "title": "Professur für Raumplanung",
+      "location": "Köln",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112521",
+      "url": "https://www.academics.de/jobs/professur-fuer-data-driven-controlling-technische-hochschule-koeln-1112521",
+      "status": "ok",
+      "title": "Professur für Data-driven Controlling",
+      "location": "Köln",
+      "eligible": false,
+      "reasons": [
+        "excluded_title:controlling",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112411",
+      "url": "https://www.academics.de/jobs/professur-fuer-medizinische-informatik-w3-universitaet-bielefeld-1112411",
+      "status": "ok",
+      "title": "Professur für Medizinische Informatik (W3)",
+      "location": "Bielefeld",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112470",
+      "url": "https://www.academics.de/jobs/professur-fuer-betriebswirtschaftslehre-und-management-m-w-d-diploma-private-hochschulgesellschaft-mbh-bueckeburg-1112470",
+      "status": "ok",
+      "title": "Professur für Betriebswirtschaftslehre und Management (m/w/d)",
+      "location": "Multiple locations (see advert)",
+      "eligible": false,
+      "reasons": [
+        "unknown_location",
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    },
+    {
+      "company": "academics nationwide",
+      "id": "1112477",
+      "url": "https://www.academics.de/jobs/professur-w-d-m-zeichnung-hochschule-pforzheim-1112477",
+      "status": "ok",
+      "title": "Professur (w/d/m) Zeichnung",
+      "location": "Pforzheim",
+      "eligible": false,
+      "reasons": [
+        "unconfirmed_engineering_or_research",
+        "no_robotics_work_evidence",
+        "below_threshold"
+      ]
+    }
+  ],
+  "limitations": "Snapshots can change during pagination. Does not prove complete German university coverage or all semantic decisions correct."
+}

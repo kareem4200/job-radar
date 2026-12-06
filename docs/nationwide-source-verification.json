@@ -1,0 +1,409 @@
+{
+  "checked_at": "2026-12-06",
+  "verified": [
+    {
+      "company": "academics nationwide",
+      "source_id": "academic:https://www.academics.de/stellenanzeigen",
+      "ats": "academic",
+      "identifier": "https://www.academics.de/stellenanzeigen",
+      "count": 413,
+      "status": "ok",
+      "checked_at": "2026-12-06",
+      "samples": [
+        {
+          "title": "Assistant Professor (Tenure Track) of Learning for Robotic Systems in Computer Science",
+          "location": "Zürich, Zürich, CH",
+          "countries": [
+            "CH"
+          ],
+          "url": "https://www.academics.de/jobs/assistant-professor-tenure-track-of-learning-for-robotic-systems-in-computer-science-eth-zuerich-eidgenoessische-technische-hochschule-zuerich-1112684",
+          "track": "industry",
+          "eligible": false,
+          "reasons": [
+            "foreign_location",
+            "seniority",
+            "unconfirmed_engineering_or_research"
+          ],
+          "characters": 1886
+        },
+        {
+          "title": "PhD student (m/f/d)",
+          "location": "Mainz, Rheinland-Pfalz, DE",
+          "countries": [
+            "DE"
+          ],
+          "url": "https://www.academics.de/jobs/phd-student-m-f-d-leibniz-institut-fuer-resilienzforschung-1112311",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 7274
+        },
+        {
+          "title": "W3-Professur für Angewandte Hebammenwissenschaft",
+          "location": "Halle (Saale), Sachsen-Anhalt, DE",
+          "countries": [
+            "DE"
+          ],
+          "url": "https://www.academics.de/jobs/w3-professur-fuer-angewandte-hebammenwissenschaft-martin-luther-universitaet-halle-wittenberg-mlu-1112980",
+          "track": "research",
+          "eligible": false,
+          "reasons": [
+            "unconfirmed_engineering_or_research",
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 4102
+        }
+      ],
+      "all_listed_details_verified": 413,
+      "remaining_detail_errors": 0
+    },
+    {
+      "company": "DAAD PhDGermany nationwide",
+      "source_id": "academic:https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/?phd-limit=100",
+      "ats": "academic",
+      "identifier": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/?phd-limit=100",
+      "count": 26,
+      "checked_at": "2026-12-06",
+      "status": "ok",
+      "samples": [
+        {
+          "title": "KIT Graduate Excellence Program (GradExcPro)",
+          "location": "Karlsruhe",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/karlsruhe-institute-of-technology-kitkarlsruhe-house-of-young-scientists-khys-kit-graduate-excellence-program-gradexcpro-10535/?phd-limit=100&phd-id=10535&phd-offset=0",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "unconfirmed_engineering_or_research",
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 991
+        },
+        {
+          "title": "Mack Foundation PhD Support",
+          "location": "Mönchengladbach",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/mack-foundationphd-support-mack-foundation-phd-support-10533/?phd-limit=100&phd-id=10533&phd-offset=1",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 841
+        },
+        {
+          "title": "PhD Opportunities at the Hannover Biomedical Research School",
+          "location": "Hannover",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/hannover-medical-schoolhannover-biomedical-research-school-phd-opportunities-at-the-hannover-biomedical-research-school-10532/?phd-limit=100&phd-id=10532&phd-offset=2",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 2557
+        },
+        {
+          "title": "8 PhD Fellowships",
+          "location": "Jülich",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/forschungszentrum-juelich-gmbhhitec-8-phd-fellowships-10531/?phd-limit=100&phd-id=10531&phd-offset=3",
+          "track": "research",
+          "eligible": false,
+          "reasons": [
+            "unknown_location",
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 4137
+        },
+        {
+          "title": "Up to 10 Research Assistants (PhD positions) in the fields of experimental and theoretical physics, electrical engineering, computer science and mathematics.",
+          "location": "Paderborn",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/paderborn-universityinstitute-for-photonic-quantum-systems-up-to-10-research-assistants-phd-positions-in-the-fields-of-experimental-and-theoretical-physics-electrical-engineering-computer-science-and-mathematics-10530/?phd-limit=100&phd-id=10530&phd-offset=4",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3051
+        },
+        {
+          "title": "PhD Student (f/m/d) Interfacial flow and mass transfer at gas bubbles",
+          "location": "Dresden",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/helmholtz-zentrum-dresden-rossendorf-e-vinstitute-of-fluid-dynamics-phd-student-fmd-interfacial-flow-and-mass-transfer-at-gas-bubbles-10529/?phd-limit=100&phd-id=10529&phd-offset=5",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3991
+        },
+        {
+          "title": "21 Doctoral Researcher Positions in Brain Mechanics – CRC 1540 \"Exploring Brain Mechanics\" (EBM), FAU Erlangen-Nürnberg",
+          "location": "Erlangen",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/friedrich-alexander-universitaet-erlangen-nuernbergcollaborative-research-center-1540-exploring-brain-mechanics-ebm-21-doctoral-researcher-positions-in-brain-mechanics-crc-1540-exploring-brain-mechanics-ebm-fau-erlangen-nuernberg-10527/?phd-limit=100&phd-id=10527&phd-offset=6",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 2502
+        },
+        {
+          "title": "International PhD Opportunities in Security and Privacy",
+          "location": "Bochum",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/max-planck-institute-for-security-and-privacyinternational-max-planck-research-school-for-privacy-enhancing-technologies-for-the-digital-society-international-phd-opportunities-in-security-and-privacy-10526/?phd-limit=100&phd-id=10526&phd-offset=7",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3340
+        },
+        {
+          "title": "Research Associate / PhD Student (m/f/x) within the MSCA Doctoral Network STEP-UP",
+          "location": "Dresden",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/tud-dresden-university-of-technologyfriedrich-list-faculty-of-transport-and-traffic-sciences-chair-of-traffic-and-transportation-psychology-research-associate-phd-student-mfx-within-the-msca-doctoral-network-step-up-10524/?phd-limit=100&phd-id=10524&phd-offset=8",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 11256
+        },
+        {
+          "title": "Research Associate / PhD Student (m/f/x) within the MSCA Doctoral Network STEP-UP",
+          "location": "Dresden",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/tud-dresden-university-of-technologyfriedrich-list-faculty-of-transport-and-traffic-sciences-chair-of-traffic-and-transportation-psychology-research-associate-phd-student-mfx-within-the-msca-doctoral-network-step-up-10523/?phd-limit=100&phd-id=10523&phd-offset=9",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 10396
+        },
+        {
+          "title": "wiss. Mitarbeiterin bzw. Mitarbeiter (m/w/d) für die Didaktik der deutschen Sprache und Literatur",
+          "location": "Dresden",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/technische-universitaet-dresdenfakultaet-sprach-literatur-und-kulturwissenschaften-institut-fuer-germanistik-und-medienkulturen-professur-fuer-didaktik-der-deutschen-sprache-und-literatur-wiss-mitarbeiterin-bzw-mitarbeiter-mwd-fuer-die-didaktik-der-deutschen-sprache-und-literatur-10522/?phd-limit=100&phd-id=10522&phd-offset=10",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "unconfirmed_engineering_or_research",
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 4725
+        },
+        {
+          "title": "Research Assistant",
+          "location": "Paderborn",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/paderborn-universitysoftware-resilience-at-the-heinz-nixdorf-institute-computer-science-research-assistant-10521/?phd-limit=100&phd-id=10521&phd-offset=11",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3666
+        },
+        {
+          "title": "Ph.D. / Postdoc Position in Computational, Theoretical and Experimental Fluid Mechanics",
+          "location": "Stuttgart",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/university-of-stuttgartinstitute-of-mechanical-process-engineering-phd-postdoc-position-in-computational-theoretical-and-experimental-fluid-mechanics-10518/?phd-limit=100&phd-id=10518&phd-offset=12",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "seniority",
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 584
+        },
+        {
+          "title": "5 PhD positions in immunology, infection biology and parasitology",
+          "location": "Berlin",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/max-planck-institute-for-infection-biologyinternational-max-planck-research-school-for-infectious-diseases-and-immunology-imprs-idi-5-phd-positions-in-immunology-infection-biology-and-parasitology-10520/?phd-limit=100&phd-id=10520&phd-offset=13",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3256
+        },
+        {
+          "title": "Doctoral Student (m/f/d) as a part of the “Weathering Life” research group Full PhD, 1-2 Year Research Stay",
+          "location": "Halle an der Saale",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/max-planck-institute-for-social-anthropologyanthropology-of-politics-and-governance-doctoral-student-mfd-as-a-part-of-the-weathering-life-research-group-10516/?phd-limit=100&phd-id=10516&phd-offset=14",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "unknown_location",
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 5218
+        },
+        {
+          "title": "wiss. Mitarbeiterin bzw. Mitarbeiter / Doktorandin bzw. Doktorand (m/w/d) w26-258",
+          "location": "Dresden",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/technische-universitaet-dresdenfakultaet-biologie-professur-fuer-angewandte-zoologie-wiss-mitarbeiterin-bzw-mitarbeiter-doktorandin-bzw-doktorand-mwd-w26-258-10515/?phd-limit=100&phd-id=10515&phd-offset=15",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 5035
+        },
+        {
+          "title": "2 Stellen als Wissenschaftliche*r Mitarbeiter*in (TV-L E13, je 50 %) in französischer und italienischer Literatur- und Kulturwissenschaft",
+          "location": "Freiburg",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/universitaet-freiburg-romanisches-seminar-2-stellen-als-wissenschaftlicher-mitarbeiterin-tv-l-e13-je-50-in-franzoesischer-und-italienischer-literatur-und-kulturwissenschaft-10514/?phd-limit=100&phd-id=10514&phd-offset=16",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 2314
+        },
+        {
+          "title": "PhD position in ecology (m/f/d)",
+          "location": "Freiburg",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/university-of-freiburg-chair-of-nature-conservation-and-landscape-ecology-phd-position-in-ecology-mfd-10511/?phd-limit=100&phd-id=10511&phd-offset=17",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3973
+        },
+        {
+          "title": "PhD Student (f/m/d) Probing Exotic Quantum Excitations via Spin Transport for Future Technologies",
+          "location": "Dresden",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/helmholtz-zentrum-dresden-rossendorfdresden-high-magnetic-field-laboratory-phd-student-fmd-probing-exotic-quantum-excitations-via-spin-transport-for-future-technologies-10510/?phd-limit=100&phd-id=10510&phd-offset=18",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3081
+        },
+        {
+          "title": "Research Associate / PhD Student (m/f/x)",
+          "location": "Dresden",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/tud-dresden-university-of-technologyfaculty-of-business-and-economics-chair-of-economics-esp-international-monetary-economics-research-associate-phd-student-mfx-10506/?phd-limit=100&phd-id=10506&phd-offset=19",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 4051
+        },
+        {
+          "title": "PhD positions available at Max Planck Institute for Molecular Genetics and Freie Universität Berlin",
+          "location": "Berlin",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/max-planck-institute-for-molecular-genetics-international-max-planck-research-school-for-biology-and-computation-phd-positions-available-at-max-planck-institute-for-molecular-genetics-and-freie-universitaet-berlin-10492/?phd-limit=100&phd-id=10492&phd-offset=20",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3206
+        },
+        {
+          "title": "PhD position (Photocatalytic membranes for contaminant removal) - Multiple positions are available",
+          "location": "Eggenstein-Leopoldshafen",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/karlsruhe-institute-of-technologyinstitute-for-advanced-membrane-technology-phd-position-photocatalytic-membranes-for-contaminant-removal-multiple-positions-are-available-10375/?phd-limit=100&phd-id=10375&phd-offset=21",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "unknown_location",
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3933
+        },
+        {
+          "title": "PhD position (Solar-powered electrodialysis for brackish water treatment) - Multiple positions are available",
+          "location": "Eggenstein-Leopoldshafen",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/karlsruhe-institute-of-technologyinstitute-for-advanced-membrane-technology-phd-position-solar-powered-electrodialysis-for-brackish-water-treatment-multiple-positions-are-available-10374/?phd-limit=100&phd-id=10374&phd-offset=22",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "unknown_location",
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3983
+        },
+        {
+          "title": "PhD position (Novel nanofiltration membranes for contaminant removal) - Multiple positions are available",
+          "location": "Eggenstein-Leopoldshafen",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/karlsruhe-institute-of-technologyinstitute-for-advanced-membrane-technology-phd-position-novel-nanofiltration-membranes-for-contaminant-removal-multiple-positions-are-available-10372/?phd-limit=100&phd-id=10372&phd-offset=23",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "unknown_location",
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 4015
+        },
+        {
+          "title": "PhD positions - Statistical Physics and Active Matter -",
+          "location": "Göttingen",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/max-planck-institute-for-dynamics-and-self-organizationdepartment-of-living-matter-physics-lmp-phd-positions-statistical-physics-and-active-matter-10367/?phd-limit=100&phd-id=10367&phd-offset=24",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 1136
+        },
+        {
+          "title": "Open Ph.D. Position (TVL-E13/100 %) as part of the industry-sponsored Graduate School Intelligent Methods for Test and Reliability (GS-IMTR) at the University of Stuttgart",
+          "location": "Stuttgart",
+          "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/universitaet-stuttgartinstitut-fuer-intelligente-sensorik-und-theoretische-elektrotechnik-open-phd-position-tvl-e13100-as-part-of-the-industry-sponsored-graduate-school-intelligent-methods-for-test-and-reliability-gs-imtr-at-the-university-of-stuttgart-8990/?phd-limit=100&phd-id=8990&phd-offset=25",
+          "track": "phd",
+          "eligible": false,
+          "reasons": [
+            "no_robotics_work_evidence",
+            "below_threshold"
+          ],
+          "characters": 3289
+        }
+      ],
+      "all_listed_details_verified": 26,
+      "remaining_detail_errors": 0
+    }
+  ],
+  "blocked": [
+    {
+      "source": "EURAXESS filtered searches",
+      "status": 403
+    },
+    {
+      "source": "Academic Positions Germany",
+      "status": 403
+    }
+  ],
+  "end_to_end_verification": "nationwide-diagnostic-summary.json"
+}

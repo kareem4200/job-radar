@@ -1,0 +1,2138 @@
+[
+  {
+    "company": "Wandelbots",
+    "source_id": "personio:wandelbots",
+    "ats": "personio",
+    "identifier": "wandelbots",
+    "checked_at": "2026-12-06T10:29:40.328267+00:00",
+    "status": "ok",
+    "count": 8,
+    "samples": [
+      {
+        "title": "System Software Engineer (gn) Cloud & Simulation",
+        "location": "Dresden",
+        "countries": [],
+        "url": "https://wandelbots.jobs.personio.de/job/2797384?language=en",
+        "score": 26,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot~",
+          "ros2~",
+          "python~",
+          "simulation"
+        ]
+      }
+    ],
+    "seconds": 5.23
+  },
+  {
+    "company": "Filics",
+    "source_id": "personio:filics",
+    "ats": "personio",
+    "identifier": "filics",
+    "checked_at": "2026-12-06T10:29:45.560169+00:00",
+    "status": "ok",
+    "count": 14,
+    "samples": [
+      {
+        "title": "Robotics Support Specialist (m/w/d) - München",
+        "location": "München",
+        "countries": [],
+        "url": "https://filics.jobs.personio.de/job/2878482?language=en",
+        "score": 20,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research"
+        ],
+        "matched": [
+          "robot"
+        ]
+      }
+    ],
+    "seconds": 0.16
+  },
+  {
+    "company": "Magazino",
+    "source_id": "personio:magazino",
+    "ats": "personio",
+    "identifier": "magazino",
+    "checked_at": "2026-12-06T10:29:45.716285+00:00",
+    "status": "ok",
+    "count": 12,
+    "samples": [
+      {
+        "title": "Staff Robot Control Software Engineer (f/m/d)",
+        "location": "München",
+        "countries": [],
+        "url": "https://magazino.jobs.personio.de/job/2901090?language=en",
+        "score": 54,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "seniority"
+        ],
+        "matched": [
+          "robot",
+          "motion planning~",
+          "mobile robot~",
+          "ros2~",
+          "c++~",
+          "python~",
+          "mechatronics~",
+          "embedded~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 0.28
+  },
+  {
+    "company": "Unchained Robotics",
+    "source_id": "personio:unchained-robotics-gmbh",
+    "ats": "personio",
+    "identifier": "unchained-robotics-gmbh",
+    "checked_at": "2026-12-06T10:29:45.991688+00:00",
+    "status": "ok",
+    "count": 7,
+    "samples": [
+      {
+        "title": "Application Engineer (m/w/d) - Robotik & Automatisierung",
+        "location": "Paderborn",
+        "countries": [],
+        "url": "https://unchained-robotics-gmbh.jobs.personio.de/job/2710584?language=en",
+        "score": 28,
+        "eligible": true,
+        "track": "deployment",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "automatisierung"
+        ]
+      }
+    ],
+    "seconds": 0.15
+  },
+  {
+    "company": "fruitcore robotics",
+    "source_id": "personio:fruitcore-robotics-gmbh",
+    "ats": "personio",
+    "identifier": "fruitcore-robotics-gmbh",
+    "checked_at": "2026-12-06T10:29:46.144066+00:00",
+    "status": "ok",
+    "count": 8,
+    "samples": [
+      {
+        "title": "Entwicklungsingenieur / Konstrukteur Mechanik (m/w/d) – Robotik",
+        "location": "Konstanz (Baden-Württemberg)",
+        "countries": [],
+        "url": "https://fruitcore-robotics-gmbh.jobs.personio.de/job/2851420?language=en",
+        "score": 28,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "entwicklungsingenieur"
+        ]
+      }
+    ],
+    "seconds": 0.14
+  },
+  {
+    "company": "cellumation",
+    "source_id": "personio:cellumation",
+    "ats": "personio",
+    "identifier": "cellumation",
+    "checked_at": "2026-12-06T10:29:46.289082+00:00",
+    "status": "ok",
+    "count": 4,
+    "samples": [
+      {
+        "title": "Anlagenmonteur / Industriemechaniker in Produktion (m/w/d) Robotik/Automatisierungstechnik",
+        "location": "Bremen Kleiner Ort 7",
+        "countries": [],
+        "url": "https://cellumation.jobs.personio.de/job/2874861?language=en",
+        "score": 20,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research"
+        ],
+        "matched": [
+          "robot"
+        ]
+      }
+    ],
+    "seconds": 0.22
+  },
+  {
+    "company": "NODE Robotics",
+    "source_id": "personio:node-robotics-gmbh",
+    "ats": "personio",
+    "identifier": "node-robotics-gmbh",
+    "checked_at": "2026-12-06T10:29:46.504733+00:00",
+    "status": "ok",
+    "count": 3,
+    "samples": [
+      {
+        "title": "Robotics Simulation Engineer",
+        "location": "Stuttgart",
+        "countries": [],
+        "url": "https://node-robotics-gmbh.jobs.personio.com/job/2693092?language=en",
+        "score": 50,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "mobile robot~",
+          "ros2~",
+          "c++~",
+          "python~",
+          "lidar~",
+          "simulation"
+        ]
+      }
+    ],
+    "seconds": 0.19
+  },
+  {
+    "company": "Gestalt Robotics",
+    "source_id": "personio:gestalt-robotics",
+    "ats": "personio",
+    "identifier": "gestalt-robotics",
+    "checked_at": "2026-12-06T10:29:46.691523+00:00",
+    "status": "empty",
+    "count": 0,
+    "samples": [],
+    "seconds": 0.19
+  },
+  {
+    "company": "Synapticon",
+    "source_id": "personio:synapticon",
+    "ats": "personio",
+    "identifier": "synapticon",
+    "checked_at": "2026-12-06T10:29:46.883959+00:00",
+    "status": "ok",
+    "count": 18,
+    "samples": [
+      {
+        "title": "AI/ML Engineer – Behavioral Safety (m/f/d)",
+        "location": "Schönaich",
+        "countries": [],
+        "url": "https://synapticon.jobs.personio.com/job/2686946?language=en",
+        "score": 36,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot~",
+          "autonomous systems~",
+          "humanoid~",
+          "ros2~",
+          "real-time~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 0.32
+  },
+  {
+    "company": "sewts",
+    "source_id": "personio:sewts",
+    "ats": "personio",
+    "identifier": "sewts",
+    "checked_at": "2026-12-06T10:29:47.205453+00:00",
+    "status": "ok",
+    "count": 14,
+    "samples": [
+      {
+        "title": "Physical AI Wizard Wanted (m/f/d) – Robotics | Munich",
+        "location": "München",
+        "countries": [],
+        "url": "https://sewts.jobs.personio.de/job/2619633?language=en",
+        "score": 42,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research"
+        ],
+        "matched": [
+          "robot",
+          "manipulation~",
+          "computer vision~",
+          "python~",
+          "pytorch~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 0.32
+  },
+  {
+    "company": "Hive Robotics",
+    "source_id": "personio:hive-robotics",
+    "ats": "personio",
+    "identifier": "hive-robotics",
+    "checked_at": "2026-12-06T10:29:47.525009+00:00",
+    "status": "ok",
+    "count": 4,
+    "samples": [
+      {
+        "title": "Finance Manager (m/f/d)",
+        "location": "München",
+        "countries": [],
+        "url": "https://hive-robotics.jobs.personio.com/job/2884698?language=en",
+        "score": 3,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research",
+          "below_threshold"
+        ],
+        "matched": [
+          "robot~(lone)"
+        ]
+      }
+    ],
+    "seconds": 0.24
+  },
+  {
+    "company": "Franka Robotics",
+    "source_id": "personio:franka-robotics",
+    "ats": "personio",
+    "identifier": "franka-robotics",
+    "checked_at": "2026-12-06T10:29:47.762997+00:00",
+    "status": "ok",
+    "count": 2,
+    "samples": [
+      {
+        "title": "Robotics Application Engineer – Laboratory Automation  (m/f/d)",
+        "location": "München",
+        "countries": [],
+        "url": "https://franka-robotics.jobs.personio.de/job/2835465?language=en",
+        "score": 34,
+        "eligible": true,
+        "track": "deployment",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "ros2~",
+          "c++~",
+          "python~",
+          "mechatronics~"
+        ]
+      }
+    ],
+    "seconds": 0.17
+  },
+  {
+    "company": "Blickfeld",
+    "source_id": "personio:blickfeld",
+    "ats": "personio",
+    "identifier": "blickfeld",
+    "checked_at": "2026-12-06T10:29:47.933214+00:00",
+    "status": "ok",
+    "count": 5,
+    "samples": [
+      {
+        "title": "Precision Mechanics / Production Worker for Precision Mechanics / Precision Assembly (m/f/d) for Micromechanical Components – starting at 2 p.m.",
+        "location": "Munich",
+        "countries": [],
+        "url": "https://blickfeld.jobs.personio.de/job/2857333?language=en",
+        "score": 2,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "matched": [
+          "lidar~"
+        ]
+      }
+    ],
+    "seconds": 0.2
+  },
+  {
+    "company": "Sereact",
+    "source_id": "ashby:sereact",
+    "ats": "ashby",
+    "identifier": "sereact",
+    "checked_at": "2026-12-06T10:29:48.130352+00:00",
+    "status": "ok",
+    "count": 45,
+    "samples": [
+      {
+        "title": "Member of Technical Staff (m/f/d)",
+        "location": "Zurich; Stuttgart Schockenriedstr. 17",
+        "countries": [
+          "DE",
+          "CH"
+        ],
+        "url": "https://jobs.ashbyhq.com/sereact/f585585b-9161-4586-95a6-0b72f052d944",
+        "score": 28,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot~",
+          "manipulation~",
+          "computer vision~",
+          "pytorch~",
+          "real-time~"
+        ]
+      }
+    ],
+    "seconds": 0.37
+  },
+  {
+    "company": "RobCo",
+    "source_id": "ashby:robco",
+    "ats": "ashby",
+    "identifier": "robco",
+    "checked_at": "2026-12-06T10:29:48.500560+00:00",
+    "status": "ok",
+    "count": 33,
+    "samples": [
+      {
+        "title": "Engineering Manager – Control & Low-Level Software (m/f/d)",
+        "location": "Munich",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://jobs.ashbyhq.com/robco/12249bf4-3ecc-41de-8c18-8a9d2e589eb3",
+        "score": 26,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "seniority"
+        ],
+        "matched": [
+          "robot~",
+          "ros2~",
+          "c++~",
+          "python~",
+          "mechatronics~",
+          "embedded~",
+          "real-time~"
+        ]
+      }
+    ],
+    "seconds": 0.2
+  },
+  {
+    "company": "NEURA Robotics",
+    "source_id": "ashby:neura-robotics-gmbh",
+    "ats": "ashby",
+    "identifier": "neura-robotics-gmbh",
+    "checked_at": "2026-12-06T10:29:48.701340+00:00",
+    "status": "ok",
+    "count": 417,
+    "samples": [
+      {
+        "title": "Lead Reinforcement Learning Engineer - Humanoid (Mensch)",
+        "location": "Zurich",
+        "countries": [
+          "CH"
+        ],
+        "url": "https://jobs.ashbyhq.com/neura-robotics-gmbh/e356de31-f8d0-4dfb-9c10-e42c663f7680",
+        "score": 104,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "foreign_location"
+        ],
+        "matched": [
+          "robot~",
+          "motion planning~",
+          "manipulation~",
+          "perception~",
+          "reinforcement learning",
+          "imitation learning~",
+          "humanoid",
+          "teleoperation~",
+          "ros2~",
+          "c++~",
+          "python~",
+          "pytorch~",
+          "wissenschaftliche~"
+        ]
+      }
+    ],
+    "seconds": 1.59
+  },
+  {
+    "company": "Navflex",
+    "source_id": "ashby:navflex",
+    "ats": "ashby",
+    "identifier": "navflex",
+    "checked_at": "2026-12-06T10:29:50.288926+00:00",
+    "status": "ok",
+    "count": 1,
+    "samples": [
+      {
+        "title": "Physical AI R&D Engineer",
+        "location": "Broomfield",
+        "countries": [
+          "US"
+        ],
+        "url": "https://jobs.ashbyhq.com/navflex/0d61e951-f71e-46d0-ac39-e226b3582849",
+        "score": 54,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "foreign_location"
+        ],
+        "matched": [
+          "robot~",
+          "slam~",
+          "perception~",
+          "computer vision~",
+          "ros2~",
+          "c++~",
+          "python~",
+          "pytorch~",
+          "mechatronics~",
+          "lidar~",
+          "simulation~",
+          "camera~"
+        ]
+      }
+    ],
+    "seconds": 0.15
+  },
+  {
+    "company": "Apex.AI",
+    "source_id": "lever:apex-ai",
+    "ats": "lever",
+    "identifier": "apex-ai",
+    "checked_at": "2026-12-06T10:29:50.438627+00:00",
+    "status": "empty",
+    "count": 0,
+    "samples": [],
+    "seconds": 1.0
+  },
+  {
+    "company": "Helsing",
+    "source_id": "greenhouse:helsing",
+    "ats": "greenhouse",
+    "identifier": "helsing",
+    "checked_at": "2026-12-06T10:29:51.434237+00:00",
+    "status": "ok",
+    "count": 173,
+    "samples": [
+      {
+        "title": "AI Research Engineer - Robotics",
+        "location": "Barcelona; London",
+        "countries": [],
+        "url": "https://helsing.ai/jobs/5028848101?gh_jid=5028848101",
+        "score": 48,
+        "eligible": false,
+        "track": "research",
+        "reasons": [
+          "foreign_location"
+        ],
+        "matched": [
+          "robot",
+          "perception~",
+          "reinforcement learning~",
+          "c++~",
+          "python~",
+          "embedded~",
+          "sensor fusion~",
+          "real-time~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 2.41
+  },
+  {
+    "company": "ARX Robotics",
+    "source_id": "greenhouse:arxroboticsgmbh",
+    "ats": "greenhouse",
+    "identifier": "arxroboticsgmbh",
+    "checked_at": "2026-12-06T10:29:53.843999+00:00",
+    "status": "ok",
+    "count": 44,
+    "samples": [
+      {
+        "title": "Staff Firmware Engineer (m/f/d), Platform R&D",
+        "location": "Munich",
+        "countries": [],
+        "url": "https://job-boards.eu.greenhouse.io/arxroboticsgmbh/jobs/4975306101",
+        "score": 34,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "seniority",
+          "no_robotics_work_evidence"
+        ],
+        "matched": [
+          "robot~",
+          "autonomous systems~",
+          "c++~",
+          "python~",
+          "embedded~",
+          "firmware",
+          "real-time~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 0.33
+  },
+  {
+    "company": "Agile Robots",
+    "source_id": "greenhouse:agilerobotsse",
+    "ats": "greenhouse",
+    "identifier": "agilerobotsse",
+    "checked_at": "2026-12-06T10:29:54.170769+00:00",
+    "status": "ok",
+    "count": 72,
+    "samples": [
+      {
+        "title": " AgileCore Robotics Engineer - Humanoid Motion Planning (all genders)",
+        "location": "Munich, Bavaria, Germany",
+        "countries": [],
+        "url": "https://job-boards.eu.greenhouse.io/agilerobotsse/jobs/4990806101",
+        "score": 72,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "motion planning",
+          "perception~",
+          "humanoid",
+          "c++~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 0.44
+  },
+  {
+    "company": "Korial (Energy Robotics)",
+    "source_id": "teamtailor:https://careers.korial.com",
+    "ats": "teamtailor",
+    "identifier": "https://careers.korial.com",
+    "checked_at": "2026-12-06T10:29:54.611069+00:00",
+    "status": "empty",
+    "count": 0,
+    "samples": [],
+    "seconds": 0.21
+  },
+  {
+    "company": "Bosch Group",
+    "source_id": "smartrecruiters:BoschGroup",
+    "ats": "smartrecruiters",
+    "identifier": "BoschGroup",
+    "checked_at": "2026-12-06T10:29:54.824720+00:00",
+    "status": "ok",
+    "count": 793,
+    "samples": [
+      {
+        "title": "Promotion - Industrial Sabbatical on Embodiment-Aware Transfer of Human Skills to Robots",
+        "location": "Renningen, BW, de",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://careers.smartrecruiters.com/BoschGroup/744000163821279",
+        "score": 46,
+        "eligible": true,
+        "track": "phd",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "reinforcement learning~",
+          "imitation learning~",
+          "c++~",
+          "python~",
+          "pytorch~",
+          "automatisierung~",
+          "wissenschaftliche~"
+        ]
+      }
+    ],
+    "seconds": 3.07
+  },
+  {
+    "company": "Continental",
+    "source_id": "smartrecruiters:Continental",
+    "ats": "smartrecruiters",
+    "identifier": "Continental",
+    "checked_at": "2026-12-06T10:29:57.891124+00:00",
+    "status": "ok",
+    "count": 127,
+    "samples": [
+      {
+        "title": "Entwicklungsingenieur Verfahrenstechnik – Kreislaufwirtschaft & Stoffstrommanagement (m/w/d) - befristet bis 31.12.2028 - REF99478E",
+        "location": "Anklam, MV, de",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://careers.smartrecruiters.com/Continental/744000165024306",
+        "score": 8,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "matched": [
+          "entwicklungsingenieur"
+        ]
+      }
+    ],
+    "seconds": 0.56
+  },
+  {
+    "company": "DLR",
+    "source_id": "successfactors:https://jobs.dlr.de",
+    "ats": "successfactors",
+    "identifier": "https://jobs.dlr.de",
+    "checked_at": "2026-12-06T10:29:58.447581+00:00",
+    "status": "ok",
+    "count": 337,
+    "samples": [
+      {
+        "title": "Engineer (f/m/x) - Dynamic and reactive robotic manipulation (Oberpfaffenhofen)",
+        "location": "Oberpfaffenhofen",
+        "countries": [],
+        "url": "https://jobs.dlr.de/job/Oberpfaffenhofen-Engineer-%28fmx%29-Dynamic-and-reactive-robotic-manipulation/1459263033/",
+        "score": 52,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "manipulation",
+          "perception~",
+          "mechatronics~",
+          "real-time~"
+        ]
+      }
+    ],
+    "seconds": 3.44
+  },
+  {
+    "company": "SICK AG",
+    "source_id": "successfactors:https://jobs.sick.com",
+    "ats": "successfactors",
+    "identifier": "https://jobs.sick.com",
+    "checked_at": "2026-12-06T10:30:01.890499+00:00",
+    "status": "ok",
+    "count": 160,
+    "samples": [
+      {
+        "title": "Pflichtpraktikum: Vision Solutions für industrielle Kameras (Waldkirch (bei Freiburg), Waldkirch (bei Freiburg), Waldkirch (bei Freiburg), Waldkirch )",
+        "location": "Waldkirch (bei Freiburg), Waldkirch (bei Freiburg), Waldkirch (bei Freiburg), Waldkirch",
+        "countries": [],
+        "url": "https://jobs.sick.com/job/Waldkirch-%28bei-Freiburg%29-Pflichtpraktikum-Vision-Solutions-f%C3%BCr-industrielle-Kameras-Wald-Waldkirch/1451976133/",
+        "score": 11,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "matched": [
+          "bildverarbeitung~(lone)",
+          "c++~",
+          "python~",
+          "opencv~",
+          "embedded~"
+        ]
+      }
+    ],
+    "seconds": 0.88
+  },
+  {
+    "company": "Fraunhofer (all institutes)",
+    "source_id": "successfactors:https://jobs.fraunhofer.de",
+    "ats": "successfactors",
+    "identifier": "https://jobs.fraunhofer.de",
+    "checked_at": "2026-12-06T10:30:02.768106+00:00",
+    "status": "ok",
+    "count": 729,
+    "samples": [
+      {
+        "title": "Abschlussarbeiten im Themenfeld: Computer Vision / Machine Vision (Duisburg, DE, 47057)",
+        "location": "Duisburg, DE, 47057",
+        "countries": [],
+        "url": "https://jobs.fraunhofer.de/job/Duisburg-Abschlussarbeiten-im-Themenfeld-Computer-Vision-Machine-Vision-47057/1457251533/",
+        "score": 54,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research",
+          "no_robotics_work_evidence"
+        ],
+        "matched": [
+          "computer vision",
+          "machine vision",
+          "bildverarbeitung~",
+          "c++~",
+          "python~",
+          "wissenschaftliche~"
+        ]
+      }
+    ],
+    "seconds": 2.68
+  },
+  {
+    "company": "TRUMPF",
+    "source_id": "workday:trumpf/wd3/TRUMPF_Graduates_and_Professionals",
+    "ats": "workday",
+    "identifier": "trumpf/wd3/TRUMPF_Graduates_and_Professionals",
+    "checked_at": "2026-12-06T10:30:05.446216+00:00",
+    "status": "ok",
+    "count": 131,
+    "samples": [
+      {
+        "title": "Promotion (w/m/d) zum Thema Flexible Robotik für die Materialhandhabung",
+        "location": "Ditzingen",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://trumpf.wd3.myworkdayjobs.com/TRUMPF_Graduates_and_Professionals/job/Ditzingen/Promotion--w-m-d--zum-Thema-Flexible-Robotik-fr-die-Materialhandhabung_R00044074-1",
+        "score": 40,
+        "eligible": true,
+        "track": "phd",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "reinforcement learning~",
+          "imitation learning~",
+          "mechatronik~",
+          "python~"
+        ]
+      }
+    ],
+    "seconds": 6.07
+  },
+  {
+    "company": "Airbus",
+    "source_id": "workday:ag/wd3/Airbus",
+    "ats": "workday",
+    "identifier": "ag/wd3/Airbus",
+    "checked_at": "2026-12-06T10:30:11.520086+00:00",
+    "status": "ok",
+    "count": 454,
+    "samples": [
+      {
+        "title": "Robotics Functional Software Engineer (d/f/m)",
+        "location": "Hamburg - Finkenwerder",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://ag.wd3.myworkdayjobs.com/Airbus/job/Hamburg---Finkenwerder/Robotics-Functional-Software-Engineer--d-f-m-_JR10455821",
+        "score": 56,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "perception~",
+          "computer vision~",
+          "ros2~",
+          "control systems~",
+          "c++~",
+          "python~",
+          "mechatronics~",
+          "real-time~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 29.43
+  },
+  {
+    "company": "KUKA",
+    "source_id": "successfactors:https://jobs.kuka.com",
+    "ats": "successfactors",
+    "identifier": "https://jobs.kuka.com",
+    "checked_at": "2026-12-06T10:30:40.952536+00:00",
+    "status": "ok",
+    "count": 213,
+    "samples": [
+      {
+        "title": "Applikationsingenieur (m/w/d) für Roboterprogrammierung  in der NL West/Siegen (Siegen, NW, DE)",
+        "location": "Siegen, NW, DE",
+        "countries": [],
+        "url": "https://jobs.kuka.com/job/Siegen-Applikationsingenieur-%28mwd%29-f%C3%BCr-Roboterprogrammierung-in-der-NL-WestSiegen-NW/1375408055/",
+        "score": 24,
+        "eligible": false,
+        "track": "deployment",
+        "reasons": [
+          "unconfirmed_engineering_or_research"
+        ],
+        "matched": [
+          "robot",
+          "mechatronik~",
+          "automatisierung~"
+        ]
+      }
+    ],
+    "seconds": 0.84
+  },
+  {
+    "company": "Festo",
+    "source_id": "successfactors:https://jobs.festo.com",
+    "ats": "successfactors",
+    "identifier": "https://jobs.festo.com",
+    "checked_at": "2026-12-06T10:30:41.792742+00:00",
+    "status": "ok",
+    "count": 131,
+    "samples": [
+      {
+        "title": "Mechatronics Application Engineer (MAE) (Mississauga, ON, CA, L4W 5G4)",
+        "location": "Mississauga, ON, CA, L4W 5G4",
+        "countries": [],
+        "url": "https://jobs.festo.com/job/Mississauga%2C-ON-Mechatronics-Application-Engineer-%28MAE%29-ON-L4W-5G4/1459851533/",
+        "score": 20,
+        "eligible": false,
+        "track": "deployment",
+        "reasons": [
+          "foreign_location"
+        ],
+        "matched": [
+          "robot~(lone)",
+          "c++~",
+          "python~",
+          "mechatronics"
+        ]
+      }
+    ],
+    "seconds": 0.76
+  },
+  {
+    "company": "Schaeffler / Vitesco",
+    "source_id": "successfactors:https://jobs.schaeffler.com",
+    "ats": "successfactors",
+    "identifier": "https://jobs.schaeffler.com",
+    "checked_at": "2026-12-06T10:30:42.557439+00:00",
+    "status": "ok",
+    "count": 689,
+    "samples": [
+      {
+        "title": "Validat. & Verificat. Eng. (Hosur, IN, 635109)",
+        "location": "Hosur, IN, 635109",
+        "countries": [],
+        "url": "https://jobs.schaeffler.com/job/Hosur-Validat_-&-Verificat_-Eng_-635109/1460511533/",
+        "score": 6,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "foreign_location",
+          "unconfirmed_engineering_or_research",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "matched": [
+          "mechatronics~",
+          "real-time~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 1.38
+  },
+  {
+    "company": "Intrinsic",
+    "source_id": "greenhouse:intrinsicrobotics",
+    "ats": "greenhouse",
+    "identifier": "intrinsicrobotics",
+    "checked_at": "2026-12-06T10:30:43.940444+00:00",
+    "status": "ok",
+    "count": 17,
+    "samples": [
+      {
+        "title": "Forward Deployed Robotics Application Engineer",
+        "location": "Mountain View, California",
+        "countries": [],
+        "url": "https://boards.greenhouse.io/intrinsicrobotics/jobs/6020386004?gh_jid=6020386004",
+        "score": 46,
+        "eligible": false,
+        "track": "deployment",
+        "reasons": [
+          "unknown_location"
+        ],
+        "matched": [
+          "robot",
+          "perception~",
+          "machine vision~",
+          "c++~",
+          "python~",
+          "mechatronics~",
+          "real-time~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 0.39
+  },
+  {
+    "company": "arculus",
+    "source_id": "personio:arculus",
+    "ats": "personio",
+    "identifier": "arculus",
+    "checked_at": "2026-12-06T10:30:44.328773+00:00",
+    "status": "ok",
+    "count": 2,
+    "samples": [
+      {
+        "title": "Software Engineer Robotics (d/f/m)",
+        "location": "Munich",
+        "countries": [],
+        "url": "https://arculus.jobs.personio.com/job/2892585?language=en",
+        "score": 34,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "mobile robot~",
+          "c++~",
+          "sensor fusion~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 0.24
+  },
+  {
+    "company": "idealworks",
+    "source_id": "personio:idealworks",
+    "ats": "personio",
+    "identifier": "idealworks",
+    "checked_at": "2026-12-06T10:30:44.573277+00:00",
+    "status": "ok",
+    "count": 10,
+    "samples": [
+      {
+        "title": "Robotics Electrical Engineer (m/f/d)",
+        "location": "München",
+        "countries": [],
+        "url": "https://idealworks.jobs.personio.com/job/2148941?language=en",
+        "score": 30,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "perception~",
+          "control systems~"
+        ]
+      }
+    ],
+    "seconds": 0.25
+  },
+  {
+    "company": "goodBytz",
+    "source_id": "personio:goodbytz",
+    "ats": "personio",
+    "identifier": "goodbytz",
+    "checked_at": "2026-12-06T10:30:44.828509+00:00",
+    "status": "ok",
+    "count": 16,
+    "samples": [
+      {
+        "title": "Industrial Robot Programmer (all genders)",
+        "location": "Hamburg",
+        "countries": [],
+        "url": "https://goodbytz.jobs.personio.de/job/2857196?language=en",
+        "score": 28,
+        "eligible": false,
+        "track": "deployment",
+        "reasons": [
+          "unconfirmed_engineering_or_research"
+        ],
+        "matched": [
+          "robot",
+          "c++~",
+          "python~",
+          "mechatronics~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 0.21
+  },
+  {
+    "company": "Ubica Robotics",
+    "source_id": "personio:ubica-robotics",
+    "ats": "personio",
+    "identifier": "ubica-robotics",
+    "checked_at": "2026-12-06T10:30:45.039490+00:00",
+    "status": "ok",
+    "count": 6,
+    "samples": [
+      {
+        "title": "Ausbildung Fachinformatiker*in für Anwendungsentwicklung (m/w/d)",
+        "location": "Bremen",
+        "countries": [],
+        "url": "https://ubica-robotics.jobs.personio.com/job/2502164?language=en",
+        "score": -999,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "student_or_vocational",
+          "excluded_title:ausbildung",
+          "unconfirmed_engineering_or_research",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "matched": [
+          "-ausbildung"
+        ]
+      }
+    ],
+    "seconds": 0.21
+  },
+  {
+    "company": "Circus",
+    "source_id": "personio:circus",
+    "ats": "personio",
+    "identifier": "circus",
+    "checked_at": "2026-12-06T10:30:45.245560+00:00",
+    "status": "ok",
+    "count": 10,
+    "samples": [
+      {
+        "title": "Field Operations Associate - Robotics Kitchen (m/f/x)",
+        "location": "Eindhoven",
+        "countries": [],
+        "url": "https://circus.jobs.personio.com/job/2805802?language=en",
+        "score": 28,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unknown_location",
+          "unconfirmed_engineering_or_research"
+        ],
+        "matched": [
+          "robot",
+          "autonomous driving~"
+        ]
+      }
+    ],
+    "seconds": 0.27
+  },
+  {
+    "company": "SYNAOS",
+    "source_id": "personio:synaos-gmbh",
+    "ats": "personio",
+    "identifier": "synaos-gmbh",
+    "checked_at": "2026-12-06T10:30:45.514582+00:00",
+    "status": "ok",
+    "count": 5,
+    "samples": [
+      {
+        "title": "Logistics Process Engineer (all genders)",
+        "location": "Germany (remote)",
+        "countries": [],
+        "url": "https://synaos-gmbh.jobs.personio.com/job/213784?language=en",
+        "score": 20,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "autonomous systems~(lone)"
+        ]
+      }
+    ],
+    "seconds": 0.22
+  },
+  {
+    "company": "Auterion",
+    "source_id": "greenhouse:auterion",
+    "ats": "greenhouse",
+    "identifier": "auterion",
+    "checked_at": "2026-12-06T10:30:45.736906+00:00",
+    "status": "ok",
+    "count": 28,
+    "samples": [
+      {
+        "title": "Computer Vision Engineer",
+        "location": "Manassas, VA",
+        "countries": [],
+        "url": "https://auterion.com/company/careers-open-position/8926308002?gh_jid=8926308002",
+        "score": 72,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unknown_location",
+          "no_robotics_work_evidence"
+        ],
+        "matched": [
+          "robot~",
+          "autonomous systems~",
+          "slam~",
+          "perception~",
+          "computer vision",
+          "ros2~",
+          "c++~",
+          "python~",
+          "opencv~",
+          "embedded~",
+          "sensor fusion~",
+          "camera~"
+        ]
+      }
+    ],
+    "seconds": 0.26
+  },
+  {
+    "company": "Quantum Systems",
+    "source_id": "recruitee:https://career.quantum-systems.com",
+    "ats": "recruitee",
+    "identifier": "https://career.quantum-systems.com",
+    "checked_at": "2026-12-06T10:30:45.999205+00:00",
+    "status": "ok",
+    "count": 217,
+    "samples": [
+      {
+        "title": "Computer Vision & AI Engineer - Interceptor C‑UAS (m/f/d)",
+        "location": "C-UAS Wessling",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://career.quantum-systems.com/o/computer-vision-ai-engineer-interceptor-cuas-mfd-3",
+        "score": 64,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot~",
+          "autonomous systems~",
+          "slam~",
+          "perception~",
+          "computer vision",
+          "c++~",
+          "python~",
+          "embedded~",
+          "sensor fusion~",
+          "real-time~",
+          "camera~"
+        ]
+      }
+    ],
+    "seconds": 1.8
+  },
+  {
+    "company": "Gessmann",
+    "source_id": "peonity:https://gessmann.peonity.io",
+    "ats": "peonity",
+    "identifier": "https://gessmann.peonity.io",
+    "checked_at": "2026-12-06T10:30:47.800020+00:00",
+    "status": "ok",
+    "count": 11,
+    "samples": [
+      {
+        "title": "Studienplatz – Mechatronik 2027 (m/w/d)",
+        "location": "Leingarten, DE",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.gessmann.com/de/karriere-bei-gessmann-jobs-ausbildung-studium/offene-stellen/?job=studienplatz-mechatronik-2027-m-w-d-533bc33b8594",
+        "score": 12,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "matched": [
+          "regelungstechnik~",
+          "mechatronik",
+          "simulation~",
+          "sensorik~"
+        ]
+      }
+    ],
+    "seconds": 0.19
+  },
+  {
+    "company": "Aeon Robotics",
+    "source_id": "html:https://www.aeonrobotics.com/careers.html",
+    "ats": "html",
+    "identifier": "https://www.aeonrobotics.com/careers.html",
+    "checked_at": "2026-12-06T10:30:47.988949+00:00",
+    "status": "ok",
+    "count": 6,
+    "samples": [
+      {
+        "title": "Robotics Software Engineer (m/w/d)",
+        "location": "Braunschweig",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.aeonrobotics.com/jobs/robotic_software.html",
+        "score": 76,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "manipulation~",
+          "reinforcement learning~",
+          "imitation learning~",
+          "humanoid~",
+          "teleoperation~",
+          "ros2~",
+          "mechatronik~",
+          "c++~",
+          "python~",
+          "simulation~"
+        ]
+      },
+      {
+        "title": "Embedded & Motor Control Engineer (m/w/d)",
+        "location": "Braunschweig",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.aeonrobotics.com/jobs/embedded_motor_control.html",
+        "score": 34,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot~",
+          "ros2~",
+          "mechatronik~",
+          "c++~",
+          "python~",
+          "embedded",
+          "firmware~",
+          "sensorik~"
+        ]
+      },
+      {
+        "title": "Werkstudierende: Marketing, Content & Social Media (m/w/d)",
+        "location": "Braunschweig",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.aeonrobotics.com/jobs/marketing_social_media.html",
+        "score": -999,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "student_or_vocational",
+          "outside_target_function",
+          "excluded_title:marketing",
+          "unconfirmed_engineering_or_research",
+          "below_threshold"
+        ],
+        "matched": [
+          "-marketing"
+        ]
+      },
+      {
+        "title": "Werkstudent Software & KI Engineering / Robotik (m/w/d)",
+        "location": "Braunschweig",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.aeonrobotics.com/jobs/software_ai.html",
+        "score": 20,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "student_or_vocational",
+          "excluded_title:werkstudent"
+        ],
+        "matched": [
+          "-werkstudent"
+        ]
+      },
+      {
+        "title": "Werkstudierende: Embedded Software (m/w/d)",
+        "location": "Braunschweig",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.aeonrobotics.com/jobs/embedded_software.html",
+        "score": 25,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "student_or_vocational"
+        ],
+        "matched": [
+          "robot~(lone)",
+          "regelungstechnik~",
+          "mechatronik~",
+          "c++~",
+          "python~",
+          "automatisierung~",
+          "embedded",
+          "firmware~",
+          "echtzeit~"
+        ]
+      },
+      {
+        "title": "Werkstudent Robotik-Hardware & Systemtest (m/w/d)",
+        "location": "Braunschweig",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.aeonrobotics.com/jobs/hardware.html",
+        "score": -999,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "student_or_vocational",
+          "excluded_title:werkstudent",
+          "unconfirmed_engineering_or_research",
+          "below_threshold"
+        ],
+        "matched": [
+          "-werkstudent"
+        ]
+      }
+    ],
+    "seconds": 0.4
+  },
+  {
+    "company": "SAFELOG",
+    "source_id": "html:https://www.safelog.de/unternehmen",
+    "ats": "html",
+    "identifier": "https://www.safelog.de/unternehmen/",
+    "checked_at": "2026-12-06T10:30:48.388933+00:00",
+    "status": "ok",
+    "count": 4,
+    "samples": [
+      {
+        "title": "Inbetriebnehmer (m/w/d) im Innen- und Außendienst",
+        "location": "Markt Schwaben",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.safelog.de/jobs-inbetriebnehmer-im-aussendienst/",
+        "score": 5,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research",
+          "below_threshold"
+        ],
+        "matched": [
+          "robot~(lone)",
+          "mechatronik~"
+        ]
+      },
+      {
+        "title": "Servicetechniker (m/w/d) im Innen- und Außendienst",
+        "location": "Markt Schwaben",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.safelog.de/jobs-servicetechniker-im-innen-und-aussendienst/",
+        "score": -999,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "excluded_title:servicetechniker",
+          "unconfirmed_engineering_or_research",
+          "below_threshold"
+        ],
+        "matched": [
+          "-servicetechniker"
+        ]
+      },
+      {
+        "title": "Elektroniker / Mechatroniker (m/w/d) in der Fertigung",
+        "location": "Markt Schwaben",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.safelog.de/jobs-fertigungsmitarbeiter/",
+        "score": -999,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "outside_target_function",
+          "excluded_title:mechatroniker,elektroniker",
+          "unconfirmed_engineering_or_research",
+          "below_threshold"
+        ],
+        "matched": [
+          "-mechatroniker",
+          "-elektroniker"
+        ]
+      },
+      {
+        "title": "Lagerist (m/w/d)",
+        "location": "Markt Schwaben",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.safelog.de/jobs-lagerist/",
+        "score": -999,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "excluded_title:lagerist",
+          "unconfirmed_engineering_or_research",
+          "below_threshold"
+        ],
+        "matched": [
+          "-lagerist"
+        ]
+      }
+    ],
+    "seconds": 6.02
+  },
+  {
+    "company": "Nature Robots",
+    "source_id": "html:https://naturerobots.com/en/jobs",
+    "ats": "html",
+    "identifier": "https://naturerobots.com/en/jobs/",
+    "checked_at": "2026-12-06T10:30:54.408495+00:00",
+    "status": "empty",
+    "count": 0,
+    "samples": [],
+    "seconds": 0.16
+  },
+  {
+    "company": "Neobotix",
+    "source_id": "html:https://www.neobotix-robots.com/de/jobs/index.html",
+    "ats": "html",
+    "identifier": "https://www.neobotix-robots.com/de/jobs/index.html",
+    "checked_at": "2026-12-06T10:30:54.574234+00:00",
+    "status": "empty",
+    "count": 0,
+    "samples": [],
+    "seconds": 0.12
+  },
+  {
+    "company": "University of Bonn Humanoid Robots Lab",
+    "source_id": "html:https://www.hrl.uni-bonn.de/jobs/application",
+    "ats": "html",
+    "identifier": "https://www.hrl.uni-bonn.de/jobs/application",
+    "checked_at": "2026-12-06T10:30:54.691561+00:00",
+    "status": "ok",
+    "count": 1,
+    "samples": [
+      {
+        "title": "PhD positions in robotics and mobile manipulation",
+        "location": "Bonn",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.hrl.uni-bonn.de/jobs/application",
+        "score": 58,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "manipulation",
+          "perception~",
+          "humanoid~",
+          "simulation~"
+        ]
+      }
+    ],
+    "seconds": 0.44
+  },
+  {
+    "company": "University of Freiburg Robot Learning Lab",
+    "source_id": "html:https://rl.informatik.uni-freiburg.de/open-positions",
+    "ats": "html",
+    "identifier": "https://rl.informatik.uni-freiburg.de/open-positions",
+    "checked_at": "2026-12-06T10:30:55.134662+00:00",
+    "status": "ok",
+    "count": 1,
+    "samples": [
+      {
+        "title": "PhD positions in robot learning and embodied AI",
+        "location": "Freiburg",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://rl.informatik.uni-freiburg.de/open-positions",
+        "score": 58,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "manipulation~",
+          "slam~",
+          "computer vision~",
+          "reinforcement learning~",
+          "c++~",
+          "python~",
+          "pytorch~"
+        ]
+      }
+    ],
+    "seconds": 0.67
+  },
+  {
+    "company": "University of Bonn Autonomous Intelligent Systems",
+    "source_id": "html:https://www.ais.uni-bonn.de/jobs.html",
+    "ats": "html",
+    "identifier": "https://www.ais.uni-bonn.de/jobs.html",
+    "checked_at": "2026-12-06T10:30:55.804190+00:00",
+    "status": "ok",
+    "count": 1,
+    "samples": [
+      {
+        "title": "PhD positions in robotics and autonomous intelligent systems",
+        "location": "Bonn",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.ais.uni-bonn.de/jobs.html",
+        "score": 62,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "completed_doctorate_required"
+        ],
+        "matched": [
+          "robot",
+          "manipulation~",
+          "slam~",
+          "perception~",
+          "computer vision~",
+          "humanoid~",
+          "real-time~"
+        ]
+      }
+    ],
+    "seconds": 0.16
+  },
+  {
+    "company": "TU Darmstadt Intelligent Autonomous Systems",
+    "source_id": "html:https://www.ias.informatik.tu-darmstadt.de/index.php/Main/OpenPositions",
+    "ats": "html",
+    "identifier": "https://www.ias.informatik.tu-darmstadt.de/index.php/Main/OpenPositions",
+    "checked_at": "2026-12-06T10:30:55.962500+00:00",
+    "status": "ok",
+    "count": 1,
+    "samples": [
+      {
+        "title": "PhD positions in robot learning and robotics",
+        "location": "Darmstadt",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.ias.informatik.tu-darmstadt.de/index.php/Main/OpenPositions",
+        "score": 36,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "autonomous systems~",
+          "humanoid~"
+        ]
+      }
+    ],
+    "seconds": 0.42
+  },
+  {
+    "company": "R3 Robotics",
+    "source_id": "html:https://r3robotics.jobs.personio.com",
+    "ats": "html",
+    "identifier": "https://r3robotics.jobs.personio.com/",
+    "checked_at": "2026-12-06T10:30:56.383955+00:00",
+    "status": "ok",
+    "count": 13,
+    "samples": [
+      {
+        "title": "Robotic Cell Operator",
+        "location": "Kuppenheim, Baden-Württemberg, DE",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://r3robotics.jobs.personio.com/job/2860376",
+        "score": 30,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research"
+        ],
+        "matched": [
+          "robot",
+          "computer vision~",
+          "mechatronik~"
+        ]
+      }
+    ],
+    "seconds": 0.41
+  },
+  {
+    "company": "Carrybots",
+    "source_id": "html:https://www.carrybots.de/de/unternehmen",
+    "ats": "html",
+    "identifier": "https://www.carrybots.de/de/unternehmen",
+    "checked_at": "2026-12-06T10:30:56.792876+00:00",
+    "status": "ok",
+    "count": 3,
+    "samples": [
+      {
+        "title": "Vollzeit - Softwareentwicklung Robotik mit Reisebereitschaft (m/w/d)",
+        "location": "Karlsruhe",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.carrybots.de/file_download/59/230710_Vollzeit+Softwareentwicklung+Robotik+ROS+mit+Reisebereitschaft.pdf",
+        "score": 24,
+        "eligible": true,
+        "track": "industry",
+        "reasons": [],
+        "matched": [
+          "robot",
+          "python~",
+          "simulation~"
+        ]
+      },
+      {
+        "title": "Vollzeit- Inbetriebnahmetechniker Mobile Robotik (m/w/d)",
+        "location": "Karlsruhe",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.carrybots.de/file_download/66/260623_Inbetriebnahmetechniker+Mobile+Robotik+.pdf",
+        "score": 26,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research"
+        ],
+        "matched": [
+          "robot",
+          "mechatronik~",
+          "automatisierung~",
+          "simulation~"
+        ]
+      },
+      {
+        "title": "Pflichtpraktikum - Digitalisierung und ERP-Prozessoptimierung (m/w/d)",
+        "location": "Karlsruhe",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.carrybots.de/file_download/65/260613+Praktikum+ERP+System.pdf",
+        "score": 0,
+        "eligible": false,
+        "track": "industry",
+        "reasons": [
+          "unconfirmed_engineering_or_research",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "matched": []
+      }
+    ],
+    "seconds": 0.99
+  },
+  {
+    "company": "academics nationwide",
+    "source_id": "academic:https://www.academics.de/stellenanzeigen",
+    "ats": "academic",
+    "identifier": "https://www.academics.de/stellenanzeigen",
+    "count": 413,
+    "status": "ok",
+    "checked_at": "2026-12-06",
+    "samples": [
+      {
+        "title": "Assistant Professor (Tenure Track) of Learning for Robotic Systems in Computer Science",
+        "location": "Zürich, Zürich, CH",
+        "countries": [
+          "CH"
+        ],
+        "url": "https://www.academics.de/jobs/assistant-professor-tenure-track-of-learning-for-robotic-systems-in-computer-science-eth-zuerich-eidgenoessische-technische-hochschule-zuerich-1112684",
+        "track": "industry",
+        "eligible": false,
+        "reasons": [
+          "foreign_location",
+          "seniority",
+          "unconfirmed_engineering_or_research"
+        ],
+        "characters": 1886
+      },
+      {
+        "title": "PhD student (m/f/d)",
+        "location": "Mainz, Rheinland-Pfalz, DE",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.academics.de/jobs/phd-student-m-f-d-leibniz-institut-fuer-resilienzforschung-1112311",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 7274
+      },
+      {
+        "title": "W3-Professur für Angewandte Hebammenwissenschaft",
+        "location": "Halle (Saale), Sachsen-Anhalt, DE",
+        "countries": [
+          "DE"
+        ],
+        "url": "https://www.academics.de/jobs/w3-professur-fuer-angewandte-hebammenwissenschaft-martin-luther-universitaet-halle-wittenberg-mlu-1112980",
+        "track": "research",
+        "eligible": false,
+        "reasons": [
+          "unconfirmed_engineering_or_research",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 4102
+      }
+    ],
+    "all_listed_details_verified": 413,
+    "remaining_detail_errors": 0
+  },
+  {
+    "company": "DAAD PhDGermany nationwide",
+    "source_id": "academic:https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/?phd-limit=100",
+    "ats": "academic",
+    "identifier": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/?phd-limit=100",
+    "count": 26,
+    "checked_at": "2026-12-06",
+    "status": "ok",
+    "samples": [
+      {
+        "title": "KIT Graduate Excellence Program (GradExcPro)",
+        "location": "Karlsruhe",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/karlsruhe-institute-of-technology-kitkarlsruhe-house-of-young-scientists-khys-kit-graduate-excellence-program-gradexcpro-10535/?phd-limit=100&phd-id=10535&phd-offset=0",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "unconfirmed_engineering_or_research",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 991
+      },
+      {
+        "title": "Mack Foundation PhD Support",
+        "location": "Mönchengladbach",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/mack-foundationphd-support-mack-foundation-phd-support-10533/?phd-limit=100&phd-id=10533&phd-offset=1",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 841
+      },
+      {
+        "title": "PhD Opportunities at the Hannover Biomedical Research School",
+        "location": "Hannover",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/hannover-medical-schoolhannover-biomedical-research-school-phd-opportunities-at-the-hannover-biomedical-research-school-10532/?phd-limit=100&phd-id=10532&phd-offset=2",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 2557
+      },
+      {
+        "title": "8 PhD Fellowships",
+        "location": "Jülich",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/forschungszentrum-juelich-gmbhhitec-8-phd-fellowships-10531/?phd-limit=100&phd-id=10531&phd-offset=3",
+        "track": "research",
+        "eligible": false,
+        "reasons": [
+          "unknown_location",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 4137
+      },
+      {
+        "title": "Up to 10 Research Assistants (PhD positions) in the fields of experimental and theoretical physics, electrical engineering, computer science and mathematics.",
+        "location": "Paderborn",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/paderborn-universityinstitute-for-photonic-quantum-systems-up-to-10-research-assistants-phd-positions-in-the-fields-of-experimental-and-theoretical-physics-electrical-engineering-computer-science-and-mathematics-10530/?phd-limit=100&phd-id=10530&phd-offset=4",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3051
+      },
+      {
+        "title": "PhD Student (f/m/d) Interfacial flow and mass transfer at gas bubbles",
+        "location": "Dresden",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/helmholtz-zentrum-dresden-rossendorf-e-vinstitute-of-fluid-dynamics-phd-student-fmd-interfacial-flow-and-mass-transfer-at-gas-bubbles-10529/?phd-limit=100&phd-id=10529&phd-offset=5",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3991
+      },
+      {
+        "title": "21 Doctoral Researcher Positions in Brain Mechanics – CRC 1540 \"Exploring Brain Mechanics\" (EBM), FAU Erlangen-Nürnberg",
+        "location": "Erlangen",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/friedrich-alexander-universitaet-erlangen-nuernbergcollaborative-research-center-1540-exploring-brain-mechanics-ebm-21-doctoral-researcher-positions-in-brain-mechanics-crc-1540-exploring-brain-mechanics-ebm-fau-erlangen-nuernberg-10527/?phd-limit=100&phd-id=10527&phd-offset=6",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 2502
+      },
+      {
+        "title": "International PhD Opportunities in Security and Privacy",
+        "location": "Bochum",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/max-planck-institute-for-security-and-privacyinternational-max-planck-research-school-for-privacy-enhancing-technologies-for-the-digital-society-international-phd-opportunities-in-security-and-privacy-10526/?phd-limit=100&phd-id=10526&phd-offset=7",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3340
+      },
+      {
+        "title": "Research Associate / PhD Student (m/f/x) within the MSCA Doctoral Network STEP-UP",
+        "location": "Dresden",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/tud-dresden-university-of-technologyfriedrich-list-faculty-of-transport-and-traffic-sciences-chair-of-traffic-and-transportation-psychology-research-associate-phd-student-mfx-within-the-msca-doctoral-network-step-up-10524/?phd-limit=100&phd-id=10524&phd-offset=8",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 11256
+      },
+      {
+        "title": "Research Associate / PhD Student (m/f/x) within the MSCA Doctoral Network STEP-UP",
+        "location": "Dresden",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/tud-dresden-university-of-technologyfriedrich-list-faculty-of-transport-and-traffic-sciences-chair-of-traffic-and-transportation-psychology-research-associate-phd-student-mfx-within-the-msca-doctoral-network-step-up-10523/?phd-limit=100&phd-id=10523&phd-offset=9",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 10396
+      },
+      {
+        "title": "wiss. Mitarbeiterin bzw. Mitarbeiter (m/w/d) für die Didaktik der deutschen Sprache und Literatur",
+        "location": "Dresden",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/technische-universitaet-dresdenfakultaet-sprach-literatur-und-kulturwissenschaften-institut-fuer-germanistik-und-medienkulturen-professur-fuer-didaktik-der-deutschen-sprache-und-literatur-wiss-mitarbeiterin-bzw-mitarbeiter-mwd-fuer-die-didaktik-der-deutschen-sprache-und-literatur-10522/?phd-limit=100&phd-id=10522&phd-offset=10",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "unconfirmed_engineering_or_research",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 4725
+      },
+      {
+        "title": "Research Assistant",
+        "location": "Paderborn",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/paderborn-universitysoftware-resilience-at-the-heinz-nixdorf-institute-computer-science-research-assistant-10521/?phd-limit=100&phd-id=10521&phd-offset=11",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3666
+      },
+      {
+        "title": "Ph.D. / Postdoc Position in Computational, Theoretical and Experimental Fluid Mechanics",
+        "location": "Stuttgart",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/university-of-stuttgartinstitute-of-mechanical-process-engineering-phd-postdoc-position-in-computational-theoretical-and-experimental-fluid-mechanics-10518/?phd-limit=100&phd-id=10518&phd-offset=12",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "seniority",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 584
+      },
+      {
+        "title": "5 PhD positions in immunology, infection biology and parasitology",
+        "location": "Berlin",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/max-planck-institute-for-infection-biologyinternational-max-planck-research-school-for-infectious-diseases-and-immunology-imprs-idi-5-phd-positions-in-immunology-infection-biology-and-parasitology-10520/?phd-limit=100&phd-id=10520&phd-offset=13",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3256
+      },
+      {
+        "title": "Doctoral Student (m/f/d) as a part of the “Weathering Life” research group Full PhD, 1-2 Year Research Stay",
+        "location": "Halle an der Saale",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/max-planck-institute-for-social-anthropologyanthropology-of-politics-and-governance-doctoral-student-mfd-as-a-part-of-the-weathering-life-research-group-10516/?phd-limit=100&phd-id=10516&phd-offset=14",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "unknown_location",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 5218
+      },
+      {
+        "title": "wiss. Mitarbeiterin bzw. Mitarbeiter / Doktorandin bzw. Doktorand (m/w/d) w26-258",
+        "location": "Dresden",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/technische-universitaet-dresdenfakultaet-biologie-professur-fuer-angewandte-zoologie-wiss-mitarbeiterin-bzw-mitarbeiter-doktorandin-bzw-doktorand-mwd-w26-258-10515/?phd-limit=100&phd-id=10515&phd-offset=15",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 5035
+      },
+      {
+        "title": "2 Stellen als Wissenschaftliche*r Mitarbeiter*in (TV-L E13, je 50 %) in französischer und italienischer Literatur- und Kulturwissenschaft",
+        "location": "Freiburg",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/universitaet-freiburg-romanisches-seminar-2-stellen-als-wissenschaftlicher-mitarbeiterin-tv-l-e13-je-50-in-franzoesischer-und-italienischer-literatur-und-kulturwissenschaft-10514/?phd-limit=100&phd-id=10514&phd-offset=16",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 2314
+      },
+      {
+        "title": "PhD position in ecology (m/f/d)",
+        "location": "Freiburg",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/university-of-freiburg-chair-of-nature-conservation-and-landscape-ecology-phd-position-in-ecology-mfd-10511/?phd-limit=100&phd-id=10511&phd-offset=17",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3973
+      },
+      {
+        "title": "PhD Student (f/m/d) Probing Exotic Quantum Excitations via Spin Transport for Future Technologies",
+        "location": "Dresden",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/helmholtz-zentrum-dresden-rossendorfdresden-high-magnetic-field-laboratory-phd-student-fmd-probing-exotic-quantum-excitations-via-spin-transport-for-future-technologies-10510/?phd-limit=100&phd-id=10510&phd-offset=18",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3081
+      },
+      {
+        "title": "Research Associate / PhD Student (m/f/x)",
+        "location": "Dresden",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/tud-dresden-university-of-technologyfaculty-of-business-and-economics-chair-of-economics-esp-international-monetary-economics-research-associate-phd-student-mfx-10506/?phd-limit=100&phd-id=10506&phd-offset=19",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 4051
+      },
+      {
+        "title": "PhD positions available at Max Planck Institute for Molecular Genetics and Freie Universität Berlin",
+        "location": "Berlin",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/max-planck-institute-for-molecular-genetics-international-max-planck-research-school-for-biology-and-computation-phd-positions-available-at-max-planck-institute-for-molecular-genetics-and-freie-universitaet-berlin-10492/?phd-limit=100&phd-id=10492&phd-offset=20",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3206
+      },
+      {
+        "title": "PhD position (Photocatalytic membranes for contaminant removal) - Multiple positions are available",
+        "location": "Eggenstein-Leopoldshafen",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/karlsruhe-institute-of-technologyinstitute-for-advanced-membrane-technology-phd-position-photocatalytic-membranes-for-contaminant-removal-multiple-positions-are-available-10375/?phd-limit=100&phd-id=10375&phd-offset=21",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "unknown_location",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3933
+      },
+      {
+        "title": "PhD position (Solar-powered electrodialysis for brackish water treatment) - Multiple positions are available",
+        "location": "Eggenstein-Leopoldshafen",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/karlsruhe-institute-of-technologyinstitute-for-advanced-membrane-technology-phd-position-solar-powered-electrodialysis-for-brackish-water-treatment-multiple-positions-are-available-10374/?phd-limit=100&phd-id=10374&phd-offset=22",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "unknown_location",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3983
+      },
+      {
+        "title": "PhD position (Novel nanofiltration membranes for contaminant removal) - Multiple positions are available",
+        "location": "Eggenstein-Leopoldshafen",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/karlsruhe-institute-of-technologyinstitute-for-advanced-membrane-technology-phd-position-novel-nanofiltration-membranes-for-contaminant-removal-multiple-positions-are-available-10372/?phd-limit=100&phd-id=10372&phd-offset=23",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "unknown_location",
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 4015
+      },
+      {
+        "title": "PhD positions - Statistical Physics and Active Matter -",
+        "location": "Göttingen",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/max-planck-institute-for-dynamics-and-self-organizationdepartment-of-living-matter-physics-lmp-phd-positions-statistical-physics-and-active-matter-10367/?phd-limit=100&phd-id=10367&phd-offset=24",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 1136
+      },
+      {
+        "title": "Open Ph.D. Position (TVL-E13/100 %) as part of the industry-sponsored Graduate School Intelligent Methods for Test and Reliability (GS-IMTR) at the University of Stuttgart",
+        "location": "Stuttgart",
+        "url": "https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/detail/universitaet-stuttgartinstitut-fuer-intelligente-sensorik-und-theoretische-elektrotechnik-open-phd-position-tvl-e13100-as-part-of-the-industry-sponsored-graduate-school-intelligent-methods-for-test-and-reliability-gs-imtr-at-the-university-of-stuttgart-8990/?phd-limit=100&phd-id=8990&phd-offset=25",
+        "track": "phd",
+        "eligible": false,
+        "reasons": [
+          "no_robotics_work_evidence",
+          "below_threshold"
+        ],
+        "characters": 3289
+      }
+    ],
+    "all_listed_details_verified": 26,
+    "remaining_detail_errors": 0
+  }
+]
